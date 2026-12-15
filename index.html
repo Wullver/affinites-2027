@@ -273,12 +273,12 @@
     grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); min-height: 52px;
     border-style: dashed; border-color: var(--encre-douce); color: var(--encre-douce); font-size: 1.05rem; font-weight: 400;
   }
-  .ticket-oui, .ticket-non { background: color-mix(in srgb, var(--c) 20%, var(--papier)); border-top: 5px solid var(--bande, var(--c)); }
+  .ticket-oui, .ticket-non { background: color-mix(in srgb, var(--c) 20%, var(--papier)); }
   .ticket:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px 0 var(--encre); }
   .ticket-oui:hover, .ticket-non:hover { background: color-mix(in srgb, var(--c) 60%, var(--papier)); border-color: var(--bande, var(--encre)); box-shadow: 3px 3px 0 var(--bande, var(--encre)); }
   .ticket-neutre:hover { background: var(--neutre-fond); box-shadow: 3px 3px 0 var(--encre-douce); }
   .ticket[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-style: solid; border-color: var(--encre); }
-  .ticket-oui[aria-pressed="true"], .ticket-non[aria-pressed="true"] { border-top-color: var(--encre); }
+  
   .ticket.glisse { transform: translateY(16px); opacity: 0; }
   .ticket:disabled { cursor: default; }
   .nav-q { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 36px; }
