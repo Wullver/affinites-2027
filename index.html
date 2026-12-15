@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affinités 2027</title>
+<meta name="description" content="Réponds à des questions par oui ou par non et découvre avec quels candidats à la présidentielle 2027 tu es le plus souvent d'accord.">
+<meta name="theme-color" content="#E4E7EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191E" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --table: #E4E7EA;
+    --papier: #FFFFFF;
+    --encre: #1C2028;
+    --encre-douce: #535A66;
+    --trait: #CBD0D6;
+    --accord: #1E5AA0;
+    --accord-barre: #2B6CB8;
+    --accord-fond: #E6EEF8;
+    --desaccord: #A3500A;
+    --desaccord-barre: #E08A2E;
+    --desaccord-fond: #FCEFE1;
+    --neutre: #6E7580;
+    --neutre-fond: #EEF0F2;
+    --focus: #1E5AA0;
+    --ombre: 0 1px 0 rgba(28, 32, 40, .05), 0 10px 28px -14px rgba(28, 32, 40, .35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --table: #16191E;
+      --papier: #20252C;
+      --encre: #ECEFF3;
+      --encre-douce: #A9B0BA;
+      --trait: #3A414B;
+      --accord: #8DB8EE;
+      --accord-barre: #4F8BD6;
+      --accord-fond: #1C2A3C;
+      --desaccord: #F2AC66;
+      --desaccord-barre: #D9812A;
+      --desaccord-fond: #36281A;
+      --neutre: #9AA1AB;
+      --neutre-fond: #2A3038;
+      --focus: #8DB8EE;
+      --ombre: 0 10px 28px -14px rgba(0, 0, 0, .7);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--table);
+    color: var(--encre);
+    font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .page { width: 100%; max-width: 40rem; margin: 0 auto; padding: 0 16px; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  h1:focus { outline: none; }
+
+  /* En-tête et pied de page */
+  .entete { padding-top: 18px; padding-bottom: 10px; }
+  .marque { font-weight: 700; text-decoration: none; letter-spacing: .01em; }
+  .marque:hover { text-decoration: underline; }
+  main { flex: 1; padding-bottom: 48px; }
+  main:focus { outline: none; }
+  .pied { color: var(--encre-douce); font-size: .875rem; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid var(--trait); }
+  .pied p { margin: 0 0 6px; max-width: 60ch; }
+
+  /* Éléments communs */
+  .chapo { font-size: 1.125rem; max-width: 34em; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 22px;
+    border: 1.5px solid var(--encre); border-radius: 6px;
+    background: transparent; cursor: pointer; font-weight: 700; text-decoration: none;
+  }
+  .btn-principal { background: var(--encre); color: var(--papier); }
+  .btn:hover { box-shadow: var(--ombre); }
+  .lien {
+    background: none; border: 0; padding: 8px 0; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px; color: var(--encre-douce);
+  }
+  .lien:hover { color: var(--encre); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+  .bandeau {
+    margin: 24px 0 0; padding: 12px 14px; border-radius: 6px;
+    background: var(--neutre-fond); color: var(--encre-douce); font-size: .9375rem;
+  }
+  .bandeau .lien { padding: 0; color: var(--encre); }
+
+  /* Accueil */
+  .accueil h1 {
+    font-size: clamp(2.1rem, 8vw, 3.25rem); line-height: 1.05;
+    margin: 28px 0 18px; letter-spacing: -.015em; max-width: 12ch;
+  }
+  .regles { padding: 0; margin: 24px 0 0; list-style: none; max-width: 34em; }
+  .regles li { padding: 10px 0 10px 28px; border-top: 1px solid var(--trait); position: relative; }
+  .regles li::before {
+    content: ""; position: absolute; left: 4px; top: 19px;
+    width: 10px; height: 10px; border: 1.5px solid var(--encre); border-radius: 2px;
+  }
+  .avancement { width: 100%; margin: 0; color: var(--encre-douce); }
+
+  /* Question */
+  .progression { height: 6px; background: var(--trait); border-radius: 3px; overflow: hidden; margin-top: 12px; }
+  .progression span { display: block; height: 100%; background: var(--encre); border-radius: 3px; transition: width .25s ease; }
+  .compteur { color: var(--encre-douce); font-size: .9375rem; margin: 10px 0 16px; font-variant-numeric: tabular-nums; }
+  .bulletin {
+    background: var(--papier); border-radius: 3px; box-shadow: var(--ombre);
+    min-height: 13.5rem; padding: 36px 24px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    position: relative;
+  }
+  .bulletin::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 12px;
+    border-bottom: 1px dashed var(--trait);
+  }
+  .bulletin h1 {
+    margin: 0; font-size: clamp(1.3rem, 4.6vw, 1.7rem); line-height: 1.3; max-width: 28ch;
+    text-wrap: balance;
+  }
+  .bulletin.entre { animation: entre .22s ease-out; }
+  .bulletin.sort { opacity: 0; transform: translateY(-6px); transition: opacity .2s ease-in, transform .2s ease-in; }
+  @keyframes entre { from { opacity: 0; transform: translateY(10px); } }
+
+  .comprendre { margin: 14px 0 0; }
+  .comprendre summary, .depliant > summary {
+    cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .comprendre summary::-webkit-details-marker, .depliant > summary::-webkit-details-marker { display: none; }
+  .comprendre summary::before, .depliant > summary::before {
+    content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg); transition: transform .15s ease; flex: none;
+  }
+  .comprendre[open] > summary::before, .depliant[open] > summary::before { transform: rotate(45deg); }
+  .comprendre dl { margin: 6px 0 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--trait); max-width: 36em; }
+  .comprendre dt { font-weight: 700; font-size: .9375rem; }
+  .comprendre dd { margin: 0 0 12px; }
+  .comprendre dd:last-child { margin-bottom: 4px; }
+
+  .choix { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .ticket {
+    min-height: 68px; border-radius: 4px; cursor: pointer;
+    background: var(--papier); border: 1.5px solid var(--encre);
+    font-size: 1.3rem; font-weight: 700;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .2s ease;
+  }
+  .ticket-neutre { border-style: dashed; border-color: var(--encre-douce); color: var(--encre-douce); font-size: 1.05rem; font-weight: 400; }
+  .ticket:hover { transform: translateY(-2px); box-shadow: var(--ombre); }
+  .ticket[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-style: solid; border-color: var(--encre); }
+  .ticket.glisse { transform: translateY(16px); opacity: 0; }
+  .ticket:disabled { cursor: default; }
+  .nav-q { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+
+  /* Résultats */
+  .resultats h1 { font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.1; margin: 28px 0 12px; letter-spacing: -.01em; }
+  .feuille { background: var(--papier); border-radius: 3px; box-shadow: var(--ombre); padding: 4px 20px; margin-top: 24px; }
+  .classement { list-style: none; margin: 0; padding: 0; }
+  .cand { padding: 20px 0; }
+  .cand + .cand { border-top: 1px solid var(--trait); }
+  .cand-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .cand h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+  .etiquette { margin: 2px 0 0; color: var(--encre-douce); font-size: .875rem; }
+  .pct { font-size: 2.1rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pct small { font-size: 1.1rem; }
+  .pct-vide { font-size: .9375rem; color: var(--encre-douce); text-align: right; max-width: 12em; }
+  .jauge { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--neutre-fond); margin: 12px 0 10px; }
+  .jauge .j-accord { background: var(--accord-barre); }
+  .jauge .j-desaccord { background: var(--desaccord-barre); }
+  .chiffres { margin: 0; font-size: .9375rem; color: var(--encre-douce); }
+  .pastille { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+  .pastille.accord { background: var(--accord-barre); }
+  .pastille.desaccord { background: var(--desaccord-barre); }
+  .chiffres span { white-space: nowrap; margin-right: 14px; }
+
+  .depliant { margin-top: 8px; }
+  .depliant > summary { color: var(--encre); }
+  .points { list-style: none; padding: 0; margin: 6px 0 4px; }
+  .point { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 0; }
+  .point + .point { border-top: 1px solid var(--trait); }
+  .point p { margin: 0; }
+  .point .rep { font-size: .9375rem; color: var(--encre-douce); margin-top: 2px; }
+  .icone { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+  .icone svg { width: 14px; height: 14px; }
+  .accord .icone { background: var(--accord-fond); color: var(--accord); }
+  .desaccord .icone { background: var(--desaccord-fond); color: var(--desaccord); }
+
+  .theme { margin: 18px 0 0; }
+  .theme h3 { font-size: 1.0625rem; margin: 0 0 8px; }
+  .colonnes { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .colonnes { grid-template-columns: 1fr 1fr; } }
+  .col { border-radius: 4px; padding: 10px 12px; }
+  .col.accord { background: var(--accord-fond); }
+  .col.desaccord { background: var(--desaccord-fond); }
+  .col h4 { margin: 0 0 6px; font-size: .9375rem; display: flex; align-items: center; gap: 6px; }
+  .col.accord h4 { color: var(--accord); }
+  .col.desaccord h4 { color: var(--desaccord); }
+  .col h4 svg { width: 14px; height: 14px; }
+  .col ul { margin: 0; padding: 0; list-style: none; }
+  .col li { font-size: .9375rem; padding: 6px 0; }
+  .col li + li { border-top: 1px solid rgba(127, 127, 127, .2); }
+  .col .rep { display: block; color: var(--encre-douce); font-size: .875rem; }
+  .col .vide { color: var(--encre-douce); font-size: .9375rem; margin: 0; }
+
+  .sans-position { margin-top: 20px; background: var(--neutre-fond); border-radius: 4px; padding: 4px 12px; }
+  .sans-position > summary { color: var(--encre-douce); }
+  .sans-position h4 { font-size: .9375rem; margin: 10px 0 4px; }
+  .sans-position ul { margin: 0 0 8px; padding-left: 18px; color: var(--encre-douce); font-size: .9375rem; }
+  .note-neutres { margin: 14px 0 6px; color: var(--encre-douce); font-size: .9375rem; }
+  .source { font-size: .875rem; color: var(--encre-douce); }
+
+  .erreur h1, .chargement { margin-top: 28px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="entete page"><a class="marque" href="./">Affinités 2027</a></header>
+<main id="app" class="page" tabindex="-1"><p class="chargement">Chargement des questions…</p></main>
+<footer class="pied page">
+  <p>Les questions sont écrites pour rester neutres : ni nom de candidat, ni slogan, ni thème affiché pendant le questionnaire.</p>
+  <p>Les positions des candidats viennent de leurs programmes et déclarations officiels, avec la source.</p>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  var CLE = 'affinites2027';
+  var app = document.getElementById('app');
+  var DEMO = new URLSearchParams(location.search).has('demo');
+  var Q, C, QMAP, THEMES, NOMS_THEMES;
+  var etat = { ordre: [], reponses: {}, index: 0, comprendre: false };
+
+  var ICONES = {
+    accord: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>',
+    desaccord: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    }).replace(/ ([?!:;%»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
+  }
+  function lire() {
+    try { var t = localStorage.getItem(CLE); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+  }
+  function sauver() {
+    if (DEMO) return;
+    try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* stockage indisponible */ }
+  }
+  function melanger(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var x = a[i]; a[i] = a[j]; a[j] = x;
+    }
+    return a;
+  }
+  function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+  function nbRepondues() {
+    return etat.ordre.filter(function (id) { return etat.reponses[id]; }).length;
+  }
+  function libelle(r) { return r === 'oui' ? 'oui' : r === 'non' ? 'non' : 'sans avis'; }
+
+  // Garde l'ordre déjà tiré, retire les questions supprimées, ajoute les nouvelles à la fin.
+  function synchroniser() {
+    var ids = Q.questions.map(function (q) { return q.id; });
+    var existe = {};
+    ids.forEach(function (id) { existe[id] = true; });
+    etat.ordre = (etat.ordre || []).filter(function (id) { return existe[id]; });
+    var deja = {};
+    etat.ordre.forEach(function (id) { deja[id] = true; });
+    etat.ordre = etat.ordre.concat(melanger(ids.filter(function (id) { return !deja[id]; })));
+    etat.reponses = etat.reponses || {};
+    Object.keys(etat.reponses).forEach(function (k) { if (!existe[k]) delete etat.reponses[k]; });
+    if (!(etat.index >= 0)) etat.index = 0;
+    if (etat.index > etat.ordre.length) etat.index = etat.ordre.length;
+  }
+
+  function initialiser(q, c) {
+    Q = q; C = c;
+    QMAP = {}; Q.questions.forEach(function (x) { QMAP[x.id] = x; });
+    THEMES = Q.themes.map(function (t) { return t.id; });
+    NOMS_THEMES = {}; Q.themes.forEach(function (t) { NOMS_THEMES[t.id] = t.nom; });
+    demarrer();
+  }
+
+  function charger() {
+    // Données intégrées dans la page (aperçu hors ligne), sinon chargées depuis les fichiers.
+    if (window.AFFINITES_DATA) { initialiser(window.AFFINITES_DATA.questions, window.AFFINITES_DATA.candidats); return; }
+    Promise.all(['questions.json', 'candidats.json'].map(function (f) {
+      return fetch(f, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(f);
+        return r.json();
+      });
+    })).then(function (res) {
+      initialiser(res[0], res[1]);
+    }).catch(function () {
+      app.innerHTML = '<section class="erreur"><h1>Les questions n\'ont pas pu être chargées</h1>' +
+        '<p>Vérifie ta connexion internet, puis recharge la page.</p>' +
+        '<button class="btn btn-principal" data-act="recharger">Recharger la page</button></section>';
+    });
+  }
+
+  function demarrer() {
+    if (DEMO) {
+      var ids = Q.questions.map(function (q) { return q.id; });
+      etat = { ordre: melanger(ids), reponses: {}, index: ids.length, comprendre: false };
+      ids.forEach(function (id) {
+        var r = Math.random();
+        etat.reponses[id] = r < 0.45 ? 'oui' : r < 0.9 ? 'non' : 'neutre';
+      });
+      afficherResultats();
+      return;
+    }
+    var sauve = lire();
+    if (sauve && Array.isArray(sauve.ordre)) {
+      etat = { ordre: sauve.ordre, reponses: sauve.reponses || {}, index: sauve.index || 0, comprendre: !!sauve.comprendre };
+    }
+    synchroniser();
+    sauver();
+    afficherAccueil();
+  }
+
+  function bandeauFictif() {
+    var fictifs = (C.candidats || []).some(function (c) { return c.fictif; });
+    return fictifs ? '<p class="bandeau">Prototype : les candidats affichés sont fictifs et leurs positions tirées au hasard, pour tester l\'affichage. Les vrais candidats arriveront avec leurs positions sourcées.</p>' : '';
+  }
+
+  function premiereSansReponse() {
+    for (var i = 0; i < etat.ordre.length; i++) if (!etat.reponses[etat.ordre[i]]) return i;
+    return etat.ordre.length;
+  }
+
+  // ---------- Accueil ----------
+  function afficherAccueil() {
+    var total = Q.questions.length, n = nbRepondues();
+    var actions;
+    if (n === 0) {
+      actions = '<button class="btn btn-principal" data-act="commencer">Commencer</button>';
+    } else if (n < total) {
+      actions = '<button class="btn btn-principal" data-act="reprendre">Reprendre</button>' +
+        '<button class="btn" data-act="recommencer">Recommencer à zéro</button>' +
+        '<p class="avancement">Tu as répondu à ' + n + ' questions sur ' + total + '.</p>';
+    } else {
+      actions = '<button class="btn btn-principal" data-act="resultats">Voir mes résultats</button>' +
+        '<button class="btn" data-act="revoir">Revoir mes réponses</button>' +
+        '<button class="lien" data-act="recommencer">Recommencer à zéro</button>';
+    }
+    app.innerHTML =
+      '<section class="accueil">' +
+        '<h1>Avec qui es-tu d\'accord&nbsp;?</h1>' +
+        '<p class="chapo">' + total + ' questions, une réponse par oui ou par non. À la fin, tu vois avec quels candidats à la présidentielle 2027 tu es le plus souvent d\'accord, et sur quels sujets.</p>' +
+        '<ul class="regles">' +
+          '<li>Ni nom de candidat ni thème pendant les questions, pour que rien n\'influence ta réponse.</li>' +
+          '<li>Chaque question s\'explique en un clic : ce que ça changerait, un argument pour, un argument contre.</li>' +
+          '<li>« Sans avis » est toujours possible et ne compte pas dans le score.</li>' +
+          '<li>Tes réponses restent sur ton appareil. Tu peux t\'arrêter et reprendre plus tard.</li>' +
+          '<li>L\'appli ne dit pas pour qui voter : elle montre où tu es d\'accord avec chacun, et où tu ne l\'es pas.</li>' +
+        '</ul>' +
+        '<div class="actions">' + actions + '</div>' +
+        bandeauFictif() +
+      '</section>';
+  }
+
+  // ---------- Question ----------
+  function afficherQuestion(anime) {
+    var total = etat.ordre.length;
+    if (etat.index >= total) { afficherResultats(); return; }
+    var q = QMAP[etat.ordre[etat.index]];
+    var rep = etat.reponses[q.id];
+    var n = nbRepondues();
+    var expl = (q.change ? '<dt>Ce que ça change</dt><dd>' + esc(q.change) + '</dd>' : '') +
+      '<dt>Pour</dt><dd>' + esc(q.pour) + '</dd>' +
+      '<dt>Contre</dt><dd>' + esc(q.contre) + '</dd>' +
+      (q.details ? '<dt>Plus de détails</dt><dd>' + esc(q.details) + '</dd>' : '');
+    var choix = [['oui', 'Oui'], ['non', 'Non'], ['neutre', 'Sans avis']].map(function (c) {
+      return '<button class="ticket ticket-' + c[0] + '" data-rep="' + c[0] + '" aria-pressed="' + (rep === c[0]) + '">' + c[1] + '</button>';
+    }).join('');
+    app.innerHTML =
+      '<section class="question">' +
+        '<div class="progression" role="progressbar" aria-label="Avancement du questionnaire" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + etat.index + '">' +
+          '<span style="width:' + (100 * etat.index / total) + '%"></span></div>' +
+        '<p class="compteur">Question ' + (etat.index + 1) + ' sur ' + total + '</p>' +
+        '<article class="bulletin' + (anime ? ' entre' : '') + '"><h1 id="q" tabindex="-1">' + esc(q.texte) + '</h1></article>' +
+        '<details class="comprendre"' + (etat.comprendre ? ' open' : '') + '><summary>Comprendre la question</summary><dl>' + expl + '</dl></details>' +
+        '<div class="choix" role="group" aria-labelledby="q">' + choix + '</div>' +
+        '<nav class="nav-q" aria-label="Navigation">' +
+          (etat.index > 0 ? '<button class="lien" data-act="precedente">Question précédente</button>' : '<button class="lien" data-act="accueil">Retour à l\'accueil</button>') +
+          (n >= 5 ? '<button class="lien" data-act="resultats">Voir mes résultats provisoires</button>' : '') +
+        '</nav>' +
+      '</section>';
+    var d = app.querySelector('.comprendre');
+    d.addEventListener('toggle', function () { etat.comprendre = d.open; sauver(); });
+    if (anime) app.querySelector('#q').focus({ preventScroll: true });
+  }
+
+  function repondre(valeur, bouton) {
+    etat.reponses[etat.ordre[etat.index]] = valeur;
+    etat.index++;
+    sauver();
+    var suite = function () {
+      window.scrollTo(0, 0);
+      if (etat.index >= etat.ordre.length) afficherResultats(); else afficherQuestion(true);
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { suite(); return; }
+    app.querySelectorAll('.ticket').forEach(function (b) { b.disabled = true; });
+    bouton.setAttribute('aria-pressed', 'true');
+    bouton.classList.add('glisse');
+    app.querySelector('.bulletin').classList.add('sort');
+    setTimeout(suite, 210);
+  }
+
+  // ---------- Calcul ----------
+  function analyser(c) {
+    var a = { c: c, accord: [], desaccord: [], sansPosition: [], neutres: 0, prononce: 0 };
+    Q.questions.forEach(function (q) {
+      var p = c.positions[q.id], u = etat.reponses[q.id];
+      if (p !== 'oui' && p !== 'non') { a.sansPosition.push(q); return; }
+      a.prononce++;
+      if (u === 'oui' || u === 'non') (u === p ? a.accord : a.desaccord).push(q);
+      else if (u === 'neutre') a.neutres++;
+    });
+    a.compare = a.accord.length + a.desaccord.length;
+    a.pct = a.compare ? Math.round(100 * a.accord.length / a.compare) : null;
+    return a;
+  }
+
+  // Résumé : 5 points, accords et désaccords en proportion du score, pris dans des thèmes différents.
+  function resume(a, ordreThemes) {
+    var total = 5;
+    var nA = a.compare ? Math.round(total * a.accord.length / a.compare) : 0;
+    if (a.accord.length && nA === 0) nA = 1;
+    if (a.desaccord.length && nA === total) nA = total - 1;
+    nA = Math.min(nA, a.accord.length);
+    var nD = Math.min(total - nA, a.desaccord.length);
+    nA = Math.min(a.accord.length, total - nD);
+    var utilises = {};
+    return {
+      accord: choisir(a.accord, nA, ordreThemes, utilises),
+      desaccord: choisir(a.desaccord, nD, ordreThemes, utilises)
+    };
+  }
+  function choisir(liste, n, ordreThemes, utilises) {
+    var parTheme = {};
+    liste.forEach(function (q) { (parTheme[q.theme] = parTheme[q.theme] || []).push(q); });
+    var res = [], tour = 0;
+    while (res.length < n && tour < 10) {
+      ordreThemes.forEach(function (t) {
+        if (res.length >= n) return;
+        var l = parTheme[t];
+        if (!l || !l.length) return;
+        if (tour === 0 && utilises[t]) return;
+        res.push(l.shift());
+        utilises[t] = true;
+      });
+      tour++;
+    }
+    return res;
+  }
+
+  // ---------- Résultats ----------
+  function lignePoint(q, type, nom) {
+    var u = etat.reponses[q.id], p = type === 'accord' ? u : (u === 'oui' ? 'non' : 'oui');
+    var rep = type === 'accord'
+      ? 'Vous avez tous les deux répondu ' + libelle(u) + '.'
+      : 'Tu as répondu ' + libelle(u) + ', ' + esc(nom) + ' ' + libelle(p) + '.';
+    return '<li class="point ' + type + '"><span class="icone">' + ICONES[type] + '</span>' +
+      '<div><p>' + esc(q.texte) + '</p><p class="rep">' + rep + '</p></div></li>';
+  }
+
+  function lienSource(c, q) {
+    var s = c.sources && c.sources[q.id];
+    return s ? ' <a class="source" href="' + esc(s) + '" target="_blank" rel="noopener">source</a>' : '';
+  }
+
+  function detail(a) {
+    var c = a.c, html = '';
+    THEMES.forEach(function (t) {
+      var ac = a.accord.filter(function (q) { return q.theme === t; });
+      var de = a.desaccord.filter(function (q) { return q.theme === t; });
+      if (!ac.length && !de.length) return;
+      var col = function (liste, type, titre) {
+        var items = liste.map(function (q) {
+          var u = etat.reponses[q.id];
+          var rep = type === 'accord' ? 'Vous deux : ' + libelle(u) : 'Toi : ' + libelle(u) + ', ' + esc(c.nom) + ' : ' + libelle(c.positions[q.id]);
+          return '<li>' + esc(q.texte) + lienSource(c, q) + '<span class="rep">' + rep + '</span></li>';
+        }).join('');
+        return '<div class="col ' + type + '"><h4>' + ICONES[type] + titre + ' (' + liste.length + ')</h4>' +
+          (liste.length ? '<ul>' + items + '</ul>' : '<p class="vide">Aucune question</p>') + '</div>';
+      };
+      html += '<section class="theme"><h3>' + esc(NOMS_THEMES[t]) + '</h3><div class="colonnes">' +
+        col(ac, 'accord', 'D\'accord') + col(de, 'desaccord', 'Pas d\'accord') + '</div></section>';
+    });
+    if (a.neutres) {
+      html += '<p class="note-neutres">Tu étais sans avis sur ' + pluriel(a.neutres, 'question') + ' où ' + esc(c.nom) + ' a pris position : elles ne comptent pas dans le score.</p>';
+    }
+    if (a.sansPosition.length) {
+      var groupes = '';
+      THEMES.forEach(function (t) {
+        var l = a.sansPosition.filter(function (q) { return q.theme === t; });
+        if (!l.length) return;
+        groupes += '<h4>' + esc(NOMS_THEMES[t]) + '</h4><ul>' + l.map(function (q) { return '<li>' + esc(q.texte) + '</li>'; }).join('') + '</ul>';
+      });
+      html += '<details class="depliant sans-position"><summary>Questions sans position de ' + esc(c.nom) + ' (' + a.sansPosition.length + ')</summary>' + groupes + '</details>';
+    }
+    return html;
+  }
+
+  function afficherResultats() {
+    var total = Q.questions.length, n = nbRepondues();
+    var ordreThemes = melanger(THEMES);
+    var analyses = (C.candidats || []).map(analyser).sort(function (x, y) {
+      if (x.pct === null && y.pct === null) return y.prononce - x.prononce;
+      if (x.pct === null) return 1;
+      if (y.pct === null) return -1;
+      return y.pct - x.pct || y.compare - x.compare;
+    });
+
+    var lignes = analyses.map(function (a) {
+      var c = a.c, score, jauge, chiffres, depli = '';
+      if (a.pct === null) {
+        score = '<p class="pct-vide">Pas encore de réponse en commun</p>';
+        jauge = '<div class="jauge" aria-hidden="true"></div>';
+        chiffres = '<p class="chiffres">' + esc(c.nom) + ' a pris position sur ' + a.prononce + ' questions sur ' + total + '.</p>';
+      } else {
+        var wA = 100 * a.accord.length / a.compare;
+        score = '<p class="pct" aria-label="' + a.pct + ' pour cent d\'accord">' + a.pct + '<small>&nbsp;%</small></p>';
+        jauge = '<div class="jauge" aria-hidden="true"><span class="j-accord" style="width:' + wA + '%"></span><span class="j-desaccord" style="width:' + (100 - wA) + '%"></span></div>';
+        chiffres = '<p class="chiffres"><span><i class="pastille accord"></i>D\'accord sur ' + a.accord.length + '</span>' +
+          '<span><i class="pastille desaccord"></i>Pas d\'accord sur ' + a.desaccord.length + '</span></p>' +
+          '<p class="chiffres">Calculé sur ' + a.compare + ' questions sur ' + total + '.</p>';
+        var r = resume(a, ordreThemes);
+        var points = r.accord.map(function (q) { return lignePoint(q, 'accord', c.nom); }).join('') +
+          r.desaccord.map(function (q) { return lignePoint(q, 'desaccord', c.nom); }).join('');
+        depli = '<details class="depliant"><summary>Voir le résumé</summary>' +
+          '<ul class="points">' + points + '</ul>' +
+          '<details class="depliant"><summary>Voir le détail par thème</summary>' + detail(a) + '</details>' +
+          '</details>';
+      }
+      return '<li class="cand"><div class="cand-tete"><div><h2>' + esc(c.nom) + '</h2>' +
+        (c.etiquette ? '<p class="etiquette">' + esc(c.etiquette) + '</p>' : '') + '</div>' + score + '</div>' +
+        jauge + chiffres + depli + '</li>';
+    }).join('');
+
+    var bandeaux = '';
+    if (DEMO) {
+      bandeaux += '<p class="bandeau">Exemple avec des réponses tirées au hasard : rien n\'est enregistré. <a class="lien" href="./">Faire le questionnaire</a></p>';
+    } else if (n < total) {
+      bandeaux += '<p class="bandeau">Résultats provisoires : tu as répondu à ' + n + ' questions sur ' + total + '. <button class="lien" data-act="reprendre">Continuer le questionnaire</button></p>';
+    }
+    bandeaux += bandeauFictif();
+
+    app.innerHTML =
+      '<section class="resultats">' +
+        '<h1 tabindex="-1">Tes résultats</h1>' +
+        '<p class="chapo">Pour chaque candidat, la part des questions où vous avez répondu pareil. Seules comptent les questions où il a pris position et où tu as répondu oui ou non.</p>' +
+        bandeaux +
+        '<div class="feuille"><ol class="classement">' + lignes + '</ol></div>' +
+        '<div class="actions">' +
+          (DEMO ? '<a class="btn btn-principal" href="./">Faire le questionnaire</a>'
+                : '<button class="btn" data-act="revoir">Revoir mes réponses</button><button class="lien" data-act="recommencer">Recommencer à zéro</button>') +
+        '</div>' +
+      '</section>';
+    app.querySelector('h1').focus({ preventScroll: true });
+  }
+
+  // ---------- Actions ----------
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || !app.contains(b)) return;
+    if (b.dataset.rep) { repondre(b.dataset.rep, b); return; }
+    switch (b.dataset.act) {
+      case 'commencer': etat.index = 0; sauver(); afficherQuestion(true); break;
+      case 'reprendre': etat.index = premiereSansReponse(); sauver(); afficherQuestion(true); break;
+      case 'precedente': etat.index = Math.max(0, etat.index - 1); sauver(); afficherQuestion(true); break;
+      case 'revoir': etat.index = 0; sauver(); afficherQuestion(true); break;
+      case 'resultats': afficherResultats(); window.scrollTo(0, 0); break;
+      case 'accueil': afficherAccueil(); break;
+      case 'recharger': location.reload(); break;
+      case 'recommencer':
+        if (window.confirm('Effacer toutes tes réponses et recommencer ?')) {
+          etat = { ordre: [], reponses: {}, index: 0, comprendre: etat.comprendre };
+          synchroniser(); sauver(); afficherAccueil();
+        }
+        break;
+    }
+  });
+
+  charger();
+})();
+</script>
+</body>
+</html>

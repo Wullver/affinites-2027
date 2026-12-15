@@ -1,1 +1,55 @@
-# affinites-2027
+# Affinités 2027
+
+Un questionnaire en oui / non / sans avis pour voir avec quels candidats à la présidentielle 2027 on est le plus souvent d'accord, et sur quels sujets. L'appli ne dit pas pour qui voter.
+
+**Ouvrir l'appli :** https://wullver.github.io/affinites-2027/
+**Voir un exemple de résultats (réponses au hasard, rien n'est enregistré) :** https://wullver.github.io/affinites-2027/?demo
+
+## Comment c'est rangé
+
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | L'appli entière : questionnaire, calcul et résultats. |
+| `questions.json` | Les thèmes et les questions, avec leur explication. |
+| `candidats.json` | Les candidats et leur position sur chaque question. |
+
+Les réponses de chacun restent dans son navigateur. Rien n'est envoyé nulle part.
+
+## Ajouter ou modifier une question (`questions.json`)
+
+```json
+{
+  "id": "eco-smic",
+  "theme": "eco",
+  "texte": "Faut-il augmenter le SMIC plus vite que l'inflation ?",
+  "change": "Ce que la mesure changerait concrètement (facultatif).",
+  "pour": "Le meilleur argument pour.",
+  "contre": "Le meilleur argument contre.",
+  "details": "Exemples d'autres pays, chiffres (facultatif)."
+}
+```
+
+- `theme` : un des `id` de la liste `themes` en haut du fichier.
+- Ne jamais réutiliser ni changer l'`id` d'une question existante : les réponses déjà données y sont rattachées.
+- Une nouvelle question apparaît chez ceux qui ont commencé, à la fin de leur questionnaire.
+
+## Renseigner un candidat (`candidats.json`)
+
+```json
+{
+  "id": "nom-du-candidat",
+  "nom": "Prénom Nom",
+  "etiquette": "Parti",
+  "positions": { "eco-smic": "oui", "fis-isf": "non" },
+  "sources": { "eco-smic": "https://lien-vers-le-programme", "fis-isf": "https://..." }
+}
+```
+
+- `positions` : `"oui"` ou `"non"` pour chaque question où le candidat a pris position. Une question absente veut dire « pas de position » : elle ne compte pas dans son score et apparaît dans le bloc gris.
+- `sources` : un lien vers le programme ou la déclaration officielle pour chaque position.
+
+## Calcul du score
+
+Pour chaque candidat : nombre de questions où la personne et le candidat ont répondu pareil, divisé par le nombre de questions où le candidat a pris position et où la personne a répondu oui ou non. Le nombre de questions utilisées est affiché à côté du score.
+
+Pour l'instant, les candidats sont **fictifs**, avec des positions tirées au hasard, pour tester l'affichage.

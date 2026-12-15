@@ -1,0 +1,441 @@
+{
+  "version": "2026-12-15",
+  "themes": [
+    { "id": "eco", "nom": "Économie et emploi" },
+    { "id": "fis", "nom": "Fiscalité" },
+    { "id": "sante", "nom": "Santé et protection sociale" },
+    { "id": "edu", "nom": "Éducation" },
+    { "id": "env", "nom": "Environnement et énergie" },
+    { "id": "secu", "nom": "Sécurité et justice" },
+    { "id": "immi", "nom": "Immigration" },
+    { "id": "eur", "nom": "Europe et international" },
+    { "id": "inst", "nom": "Institutions" },
+    { "id": "retr", "nom": "Retraites" },
+    { "id": "log", "nom": "Logement" },
+    { "id": "agri", "nom": "Agriculture" },
+    { "id": "def", "nom": "Défense" },
+    { "id": "soc", "nom": "Société" }
+  ],
+  "questions": [
+    {
+      "id": "eco-smic",
+      "theme": "eco",
+      "texte": "Faut-il augmenter le SMIC plus vite que l'inflation ?",
+      "change": "Le salaire minimum gagne du pouvoir d'achat chaque année, au lieu de seulement suivre les prix.",
+      "pour": "Les bas salaires vivent mieux, et ça soutient la consommation.",
+      "contre": "Ça coûte plus cher aux employeurs, surtout aux petites entreprises, ce qui peut freiner l'embauche des moins qualifiés."
+    },
+    {
+      "id": "eco-cotisations",
+      "theme": "eco",
+      "texte": "Faut-il baisser les cotisations sociales payées par les entreprises ?",
+      "change": "Embaucher coûte moins cher, mais la Sécurité sociale perçoit moins de recettes.",
+      "pour": "Les entreprises embauchent et investissent plus facilement.",
+      "contre": "Il faut compenser le manque à gagner, par des impôts ou des économies sur la protection sociale."
+    },
+    {
+      "id": "eco-chomage",
+      "theme": "eco",
+      "texte": "Faut-il réduire la durée d'indemnisation du chômage ?",
+      "change": "Les chômeurs touchent leurs allocations moins longtemps.",
+      "pour": "Ça pousse à reprendre un emploi plus vite, et ça allège les comptes de l'assurance chômage.",
+      "contre": "Ça fragilise ceux qui cherchent longtemps, surtout les seniors et les régions où l'emploi manque."
+    },
+    {
+      "id": "eco-partage",
+      "theme": "eco",
+      "texte": "Faut-il imposer aux grandes entreprises de partager davantage leurs bénéfices avec les salariés ?",
+      "change": "Une plus grande part des profits revient aux employés, en primes ou en participation.",
+      "pour": "Les salariés profitent mieux de la réussite de leur entreprise.",
+      "contre": "Moins de bénéfices pour investir ou rémunérer les actionnaires, ce qui peut faire fuir des investisseurs."
+    },
+    {
+      "id": "eco-dimanche",
+      "theme": "eco",
+      "texte": "Faut-il faciliter le travail le dimanche dans les commerces ?",
+      "change": "Plus de magasins pourraient ouvrir le dimanche.",
+      "pour": "Plus d'activité, et des heures majorées pour les volontaires.",
+      "contre": "Une pression sur les salariés pour accepter, et moins de temps commun en famille."
+    },
+    {
+      "id": "eco-delocalisation",
+      "theme": "eco",
+      "texte": "Faut-il réserver certaines aides publiques aux entreprises qui ne délocalisent pas ?",
+      "pour": "Ça protège l'emploi en France.",
+      "contre": "Moins de flexibilité, et des entreprises moins compétitives face à l'étranger."
+    },
+
+    {
+      "id": "fis-isf",
+      "theme": "fis",
+      "texte": "Faut-il rétablir l'impôt sur la fortune ?",
+      "change": "Les patrimoines les plus élevés seraient taxés chaque année.",
+      "pour": "Plus de recettes et plus de justice fiscale.",
+      "contre": "Risque de départ des grandes fortunes à l'étranger, avec leurs capitaux."
+    },
+    {
+      "id": "fis-tva",
+      "theme": "fis",
+      "texte": "Faut-il baisser la TVA sur les produits de première nécessité ?",
+      "change": "L'alimentation, l'énergie ou l'hygiène coûteraient moins cher.",
+      "pour": "Un gain de pouvoir d'achat immédiat pour tout le monde.",
+      "contre": "Une grosse perte de recettes pour l'État, et rien ne garantit que les commerçants répercutent la baisse."
+    },
+    {
+      "id": "fis-succession",
+      "theme": "fis",
+      "texte": "Faut-il supprimer ou réduire les droits de succession ?",
+      "change": "On paierait moins d'impôt sur ce qu'on hérite.",
+      "pour": "Transmettre le fruit d'une vie de travail sans être taxé une seconde fois.",
+      "contre": "Ça renforce les inégalités entre ceux qui héritent et les autres, et l'État perd des recettes."
+    },
+    {
+      "id": "fis-tranches",
+      "theme": "fis",
+      "texte": "Faut-il ajouter des tranches à l'impôt sur le revenu pour taxer davantage les plus hauts revenus ?",
+      "change": "Les très hauts salaires paieraient un taux plus élevé.",
+      "pour": "Une contribution plus juste selon les moyens de chacun.",
+      "contre": "Ça peut décourager les hauts revenus, voire les pousser à partir."
+    },
+    {
+      "id": "fis-societes",
+      "theme": "fis",
+      "texte": "Faut-il taxer davantage les très grandes entreprises sur leurs bénéfices ?",
+      "change": "L'impôt sur les sociétés augmenterait pour les plus gros groupes.",
+      "pour": "Ils contribuent à la hauteur de leurs profits.",
+      "contre": "La France devient moins attractive, et certaines entreprises pourraient investir ailleurs."
+    },
+    {
+      "id": "fis-classes-moyennes",
+      "theme": "fis",
+      "texte": "Faut-il baisser l'impôt sur le revenu des classes moyennes, en réduisant les dépenses de l'État ?",
+      "pour": "Plus de pouvoir d'achat pour ceux qui paient beaucoup sans être riches.",
+      "contre": "Des économies à trouver, souvent sur les services publics comme l'école ou l'hôpital."
+    },
+
+    {
+      "id": "sante-installation",
+      "theme": "sante",
+      "texte": "Faut-il obliger les nouveaux médecins à s'installer quelques années dans les déserts médicaux ?",
+      "pour": "Un meilleur accès aux soins partout en France.",
+      "contre": "Ça peut décourager les vocations, et les médecins préfèrent les incitations aux contraintes."
+    },
+    {
+      "id": "sante-deremboursement",
+      "theme": "sante",
+      "texte": "Faut-il dérembourser certains médicaments ou soins pour réduire le déficit de la Sécurité sociale ?",
+      "pour": "Ça préserve l'équilibre du système sur le long terme.",
+      "contre": "Les patients paient plus de leur poche, surtout les plus modestes."
+    },
+    {
+      "id": "sante-soignants",
+      "theme": "sante",
+      "texte": "Faut-il augmenter fortement les salaires des soignants à l'hôpital public ?",
+      "pour": "Ça aide à recruter et à garder les infirmiers et les médecins.",
+      "contre": "Un coût très lourd pour les finances publiques."
+    },
+    {
+      "id": "sante-ame",
+      "theme": "sante",
+      "texte": "Faut-il limiter l'aide médicale d'État, qui soigne les personnes en situation irrégulière, aux soins urgents, aux maladies graves, à la grossesse et aux vaccinations ?",
+      "change": "Les soins courants ne seraient plus pris en charge.",
+      "pour": "Moins de dépenses publiques, et moins d'incitation à venir en France.",
+      "contre": "Des maladies qui s'aggravent faute de soins précoces, et qui finissent aux urgences, plus chères."
+    },
+    {
+      "id": "sante-mutuelle",
+      "theme": "sante",
+      "texte": "Faut-il instaurer une mutuelle publique, prise en charge à 100 % par la Sécurité sociale, à la place des complémentaires privées ?",
+      "pour": "Plus de frais de mutuelle pour les ménages, et un système plus simple.",
+      "contre": "Un coût énorme pour l'État, donc plus de cotisations ou d'impôts."
+    },
+    {
+      "id": "sante-taxes",
+      "theme": "sante",
+      "texte": "Faut-il augmenter fortement les taxes sur le tabac, l'alcool et les produits trop sucrés ?",
+      "pour": "Moins de maladies, et des recettes pour financer les soins.",
+      "contre": "Ça pèse surtout sur les ménages modestes, ça peut encourager la contrebande, et une petite hausse change peu les habitudes."
+    },
+
+    {
+      "id": "edu-uniforme",
+      "theme": "edu",
+      "texte": "Faut-il rendre l'uniforme obligatoire à l'école ?",
+      "pour": "Moins de moqueries et de pression liées aux marques, une égalité visible entre élèves, et un sentiment d'appartenance à l'établissement.",
+      "contre": "Ça limite la liberté d'expression des élèves, et les études ne montrent pas d'effet clair sur les résultats ou le harcèlement."
+    },
+    {
+      "id": "edu-groupes",
+      "theme": "edu",
+      "texte": "Faut-il créer des groupes de niveau au collège en français et en maths ?",
+      "pour": "Chaque élève avance à son rythme.",
+      "contre": "Ça risque d'enfermer les plus faibles dans un groupe stigmatisé."
+    },
+    {
+      "id": "edu-portable",
+      "theme": "edu",
+      "texte": "Faut-il que les lycéens déposent leur portable à l'entrée pour toute la journée, l'établissement se chargeant de joindre les parents en cas de besoin ?",
+      "change": "Au collège, le portable est déjà interdit depuis 2018 : la question porte sur le lycée, pauses comprises.",
+      "pour": "Meilleure concentration, moins de harcèlement, moins d'écrans pendant les pauses.",
+      "contre": "L'élève ne peut plus joindre lui-même ses parents, par exemple s'il se sent mal ou doit partir plus tôt."
+    },
+    {
+      "id": "edu-carte-scolaire",
+      "theme": "edu",
+      "texte": "Faut-il supprimer la carte scolaire, pour que les familles choisissent librement l'établissement de leur enfant ?",
+      "pour": "Plus de liberté, et les établissements sont poussés à s'améliorer.",
+      "contre": "Les bons établissements se remplissent d'élèves favorisés, les autres se vident, et les inégalités se creusent."
+    },
+    {
+      "id": "edu-redoublement",
+      "theme": "edu",
+      "texte": "Faut-il faciliter le redoublement pour les élèves qui n'ont pas le niveau ?",
+      "pour": "Ça évite de passer en classe supérieure avec des lacunes qui s'accumulent.",
+      "contre": "Les études montrent souvent peu d'effet sur les résultats, et ça peut décourager l'élève."
+    },
+    {
+      "id": "edu-prive",
+      "theme": "edu",
+      "texte": "Faut-il augmenter les financements publics des écoles privées sous contrat ?",
+      "pour": "Les familles gardent le choix, et ces écoles accueillent déjà beaucoup d'élèves.",
+      "contre": "L'argent public devrait aller en priorité à l'école publique, gratuite et ouverte à tous."
+    },
+
+    {
+      "id": "env-nucleaire",
+      "theme": "env",
+      "texte": "Faut-il construire de nouveaux réacteurs nucléaires en France ?",
+      "pour": "Une électricité bas carbone et stable, qui ne dépend pas de la météo.",
+      "contre": "Des chantiers très longs et coûteux, et la question des déchets reste entière."
+    },
+    {
+      "id": "env-renouvelables",
+      "theme": "env",
+      "texte": "Faut-il continuer à développer massivement les éoliennes et les panneaux solaires ?",
+      "pour": "Une énergie renouvelable, rapide à installer et de moins en moins chère.",
+      "contre": "Une production qui varie avec le vent et le soleil, des éoliennes contestées pour le paysage, et une forte dépendance à la Chine pour les panneaux et certains composants."
+    },
+    {
+      "id": "env-thermique-2035",
+      "theme": "env",
+      "texte": "Faut-il interdire la vente de voitures neuves à essence et diesel dès 2035, comme prévu par l'Europe ?",
+      "change": "Seules les voitures neuves sont visées : l'occasion à essence ou diesel reste autorisée.",
+      "pour": "Moins de pollution et d'émissions.",
+      "contre": "Les voitures électriques restent chères, et tout le monde n'a pas de borne de recharge."
+    },
+    {
+      "id": "env-vols",
+      "theme": "env",
+      "texte": "Faut-il interdire les vols intérieurs quand le même trajet existe en train en moins de quatre heures ?",
+      "pour": "Moins d'émissions de CO2 sur des trajets où le train fait l'affaire.",
+      "contre": "Le train coûte souvent plus cher, et ça pénalise les correspondances et certaines régions."
+    },
+    {
+      "id": "env-taxe-carbone",
+      "theme": "env",
+      "texte": "Faut-il instaurer une taxe carbone plus élevée sur les carburants et le chauffage, reversée aux ménages modestes ?",
+      "pour": "Ça pousse vers les énergies propres sans pénaliser les plus pauvres. C'est l'outil que la plupart des économistes jugent le plus efficace pour réduire les émissions.",
+      "contre": "Ça rappelle la crise des gilets jaunes, ça frappe ceux qui n'ont pas d'alternative à la voiture, et les compensations ciblent souvent les plus bas revenus en ratant les classes moyennes qui roulent beaucoup pour travailler."
+    },
+    {
+      "id": "env-artificialisation",
+      "theme": "env",
+      "texte": "Faut-il interdire les nouvelles constructions sur les terres agricoles et naturelles, pour stopper l'étalement urbain ?",
+      "pour": "On préserve la nature, les sols et l'agriculture.",
+      "contre": "Moins de terrains à bâtir, donc des logements plus chers, surtout à la campagne."
+    },
+
+    {
+      "id": "secu-peines-planchers",
+      "theme": "secu",
+      "texte": "Faut-il rétablir des peines planchers, c'est-à-dire des peines minimales obligatoires pour les récidivistes ?",
+      "pour": "Une réponse plus ferme et plus prévisible face à la récidive.",
+      "contre": "Elles ont existé de 2007 à 2014, avec un effet jugé faible sur la récidive, et les juges perdent la possibilité d'adapter la peine."
+    },
+    {
+      "id": "secu-police-municipale",
+      "theme": "secu",
+      "texte": "Faut-il rendre obligatoire l'armement de tous les policiers municipaux, alors qu'aujourd'hui chaque maire décide ?",
+      "change": "Aujourd'hui, le maire décide avec l'accord du préfet, et une bonne partie des policiers municipaux sont déjà armés.",
+      "pour": "Une protection égale partout pour des agents en première ligne.",
+      "contre": "Les maires perdent ce choix, et le risque d'usage disproportionné augmente."
+    },
+    {
+      "id": "secu-reconnaissance-faciale",
+      "theme": "secu",
+      "texte": "Faut-il développer la vidéosurveillance avec reconnaissance faciale dans l'espace public ?",
+      "pour": "Retrouver plus vite des suspects ou des personnes disparues.",
+      "contre": "Une atteinte à la vie privée, et le risque d'une surveillance de masse.",
+      "details": "La Chine l'utilise massivement, et la police de Londres lors d'opérations ponctuelles. Dans l'Union européenne, la loi sur l'IA l'interdit en temps réel, sauf exceptions très encadrées. La France a testé la vidéo algorithmique pendant les JO, sans reconnaissance faciale."
+    },
+    {
+      "id": "secu-majorite-penale",
+      "theme": "secu",
+      "texte": "Faut-il abaisser la majorité pénale, pour juger certains mineurs de 16 ans comme des adultes ?",
+      "pour": "Une réponse plus ferme face aux mineurs auteurs de crimes graves.",
+      "contre": "Un adolescent n'a pas la maturité d'un adulte, et la prison augmente souvent le risque de récidive."
+    },
+    {
+      "id": "secu-cannabis",
+      "theme": "secu",
+      "texte": "Faut-il légaliser le cannabis, avec une vente encadrée par l'État ?",
+      "pour": "On assèche le trafic, on contrôle la qualité, et ça rapporte des taxes.",
+      "contre": "Risque de banaliser la consommation, surtout chez les jeunes.",
+      "details": "Le Canada (depuis 2018), l'Uruguay et plusieurs États américains l'ont fait. Au Canada, le marché légal a pris une grosse part des ventes, sans faire disparaître le marché noir."
+    },
+    {
+      "id": "secu-courtes-peines",
+      "theme": "secu",
+      "texte": "Faut-il que les courtes peines soient purgées dans des prisons dédiées aux petits délits, plutôt qu'à domicile sous bracelet électronique ?",
+      "change": "Aujourd'hui, une partie des courtes peines ne sont pas exécutées, faute de places en prison.",
+      "pour": "Une sanction plus marquante, sans contact avec les criminels endurcis.",
+      "contre": "Ça coûte bien plus cher, et le condamné perd plus facilement son travail et son logement."
+    },
+
+    {
+      "id": "immi-regroupement",
+      "theme": "immi",
+      "texte": "Faut-il conditionner le regroupement familial à des revenus et un logement plus élevés qu'aujourd'hui ?",
+      "change": "Le regroupement familial permet à une personne sans nationalité française, installée légalement, de faire venir son conjoint et ses enfants. Il faut déjà une durée de séjour minimale, des revenus et un logement adapté. Durcir, ce serait par exemple exiger plus que le SMIC, allonger la durée de séjour, ou demander à la famille de parler français avant d'arriver.",
+      "pour": "S'assurer que la famille pourra vivre dignement sans dépendre des aides.",
+      "contre": "Ça empêche des familles d'être réunies, et c'est encadré par le droit européen."
+    },
+    {
+      "id": "immi-regularisation",
+      "theme": "immi",
+      "texte": "Faut-il régulariser les sans-papiers qui travaillent depuis plusieurs années dans des métiers qui manquent de main-d'œuvre ?",
+      "change": "La liste des métiers en tension change selon les régions : BTP, restauration, nettoyage, agriculture…",
+      "pour": "Ces secteurs en ont besoin, et ces personnes cotisent déjà.",
+      "contre": "Ça peut encourager l'immigration illégale, avec l'espoir d'être régularisé plus tard."
+    },
+    {
+      "id": "immi-droit-du-sol",
+      "theme": "immi",
+      "texte": "Faut-il supprimer le droit du sol, pour qu'un enfant né en France de deux parents qui n'ont pas la nationalité française ne devienne plus automatiquement français à sa majorité ?",
+      "change": "Un enfant dont un parent est français l'est par filiation, et un parent naturalisé compte comme français. Seuls les enfants dont aucun parent n'est français sont concernés.",
+      "pour": "La nationalité devient un choix volontaire, pas un automatisme.",
+      "contre": "Des jeunes qui ont grandi ici seraient exclus, et c'est une tradition française ancienne."
+    },
+    {
+      "id": "immi-expulsion",
+      "theme": "immi",
+      "texte": "Faut-il faciliter l'expulsion des personnes sans nationalité française condamnées pour des délits graves ?",
+      "pour": "Protéger la population et faire respecter la loi.",
+      "contre": "Certains ont grandi en France et y ont toute leur famille, et la Cour européenne des droits de l'homme encadre ces expulsions.",
+      "details": "Certains pays d'origine refusent de reprendre leurs ressortissants, même si des moyens de pression existent."
+    },
+    {
+      "id": "immi-quotas",
+      "theme": "immi",
+      "texte": "Faut-il instaurer des quotas annuels d'immigration votés par le Parlement ?",
+      "pour": "La France décide elle-même combien de personnes elle accueille, selon ses besoins.",
+      "contre": "Difficile à appliquer au regroupement familial et à l'asile, qui relèvent de droits garantis."
+    },
+    {
+      "id": "immi-vote-local",
+      "theme": "immi",
+      "texte": "Faut-il donner le droit de vote aux élections locales aux personnes sans nationalité française installées légalement depuis au moins cinq ans ?",
+      "pour": "Elles paient leurs impôts et vivent dans la commune comme tout le monde.",
+      "contre": "Le droit de vote doit rester lié à la nationalité.",
+      "details": "Les citoyens européens votent déjà aux élections municipales."
+    },
+    {
+      "id": "immi-vote-etranger",
+      "theme": "immi",
+      "texte": "Faut-il retirer le droit de vote aux élections nationales aux Français installés à l'étranger depuis plus de dix ans ?",
+      "pour": "Ceux qui votent sont ceux qui vivent les conséquences.",
+      "contre": "Ils restent français, gardent souvent des attaches, et paient parfois des impôts en France."
+    },
+
+    {
+      "id": "eur-primaute",
+      "theme": "eur",
+      "texte": "Faut-il que le droit français puisse primer sur certaines règles européennes, quitte à entrer en conflit avec Bruxelles ?",
+      "pour": "La France garde la main sur des sujets qu'elle juge essentiels.",
+      "contre": "Ça fragilise l'Union, et la France risque des sanctions ou de perdre des fonds européens."
+    },
+    {
+      "id": "eur-ukraine-armes",
+      "theme": "eur",
+      "texte": "Faut-il continuer à envoyer des armes et de l'aide militaire à l'Ukraine ?",
+      "pour": "Soutenir un pays agressé, et contenir la Russie aux portes de l'Europe.",
+      "contre": "Un coût élevé pour la France, et le risque d'être entraînée plus loin dans le conflit."
+    },
+    {
+      "id": "eur-libre-echange",
+      "theme": "eur",
+      "texte": "Faut-il refuser les accords de libre-échange, comme celui avec le Mercosur en Amérique du Sud ?",
+      "pour": "Protéger les agriculteurs et les normes françaises face à des produits moins contrôlés.",
+      "contre": "Moins d'exportations pour nos entreprises, et des produits importés plus chers."
+    },
+    {
+      "id": "eur-otan",
+      "theme": "eur",
+      "texte": "Faut-il que la France sorte du commandement intégré de l'OTAN ?",
+      "change": "L'OTAN est l'alliance militaire entre les États-Unis et la plupart des pays européens : chacun s'engage à défendre les autres en cas d'attaque. Le commandement intégré, c'est la partie où les armées planifient et opèrent ensemble sous des chefs communs. La France l'a quitté en 1966 et l'a rejoint en 2009. En sortir, c'est rester dans l'alliance en gardant ses troupes sous commandement uniquement français.",
+      "pour": "Plus d'indépendance vis-à-vis des États-Unis dans ses choix militaires.",
+      "contre": "Moins de poids dans l'alliance et une sécurité plus fragile. Le coût est surtout en influence, avec peu d'économies à la clé."
+    },
+    {
+      "id": "eur-aide-developpement",
+      "theme": "eur",
+      "texte": "Faut-il réduire l'aide au développement versée aux pays pauvres ?",
+      "change": "Une partie de cette aide est donnée, une autre est prêtée et remboursée. L'essentiel va à l'Afrique.",
+      "pour": "L'argent sert d'abord aux besoins des Français, et l'aide est parfois mal utilisée.",
+      "contre": "Elle aide à stabiliser ces pays, ce qui limite aussi les crises et les migrations."
+    },
+    {
+      "id": "eur-ukraine-ue",
+      "theme": "eur",
+      "texte": "Faut-il accepter l'entrée de l'Ukraine dans l'Union européenne ?",
+      "pour": "Ancrer l'Ukraine à l'Ouest, et renforcer l'Europe face à la Russie.",
+      "contre": "Un pays très agricole et en guerre, qui ferait concurrence à nos agriculteurs et coûterait cher au budget européen."
+    },
+
+    {
+      "id": "inst-ric",
+      "theme": "inst",
+      "texte": "Faut-il instaurer le référendum d'initiative citoyenne, pour que les citoyens puissent proposer une loi avec assez de signatures ?",
+      "pour": "Plus de pouvoir direct aux citoyens.",
+      "contre": "Des sujets complexes tranchés par oui ou non, et le risque de votes sous le coup de l'émotion."
+    },
+    {
+      "id": "inst-proportionnelle",
+      "theme": "inst",
+      "texte": "Faut-il élire les députés à la proportionnelle ?",
+      "change": "Chaque parti aurait un nombre de sièges proche de son score national. Sur 577 députés, un parti à 10 % aurait environ 58 sièges, un parti à 30 % environ 173. Aujourd'hui, un parti à 10 % peut n'avoir presque aucun député s'il n'arrive en tête nulle part.",
+      "pour": "Une Assemblée qui reflète mieux les votes.",
+      "contre": "Plus difficile de former une majorité stable, avec des coalitions fragiles.",
+      "details": "La France l'a utilisée aux législatives de 1986, avant de revenir au système actuel. Les Pays-Bas, la Belgique et l'Espagne l'utilisent, avec des coalitions souvent longues à former. L'Allemagne a un système mixte."
+    },
+    {
+      "id": "inst-parlementaires",
+      "theme": "inst",
+      "texte": "Faut-il réduire le nombre de parlementaires, députés et sénateurs ?",
+      "pour": "Des économies, et un Parlement plus resserré.",
+      "contre": "Chaque élu représente plus d'habitants, donc moins de proximité avec le terrain."
+    },
+    {
+      "id": "inst-senat",
+      "theme": "inst",
+      "texte": "Faut-il supprimer le Sénat ?",
+      "pour": "Des économies, et des lois votées plus vite.",
+      "contre": "Il apporte une deuxième lecture des lois, et représente les territoires, surtout ruraux."
+    },
+    {
+      "id": "inst-vote-blanc",
+      "theme": "inst",
+      "texte": "Faut-il compter le vote blanc dans les résultats, pour qu'il apparaisse dans les pourcentages ?",
+      "pour": "Le mécontentement devient visible.",
+      "contre": "Ça ne change rien au résultat, c'est surtout symbolique."
+    },
+    {
+      "id": "inst-49-3",
+      "theme": "inst",
+      "texte": "Faut-il supprimer le 49.3, qui permet au gouvernement de faire passer une loi sans vote de l'Assemblée ?",
+      "change": "Avec le 49.3, la loi passe sans vote, sauf si les députés votent une motion de censure, qui renverse alors le gouvernement. Sans le 49.3, chaque loi devrait obtenir une majorité : les gouvernements devraient négocier davantage, et certaines réformes ne passeraient jamais.",
+      "pour": "Le Parlement aurait toujours le dernier mot.",
+      "contre": "Un gouvernement sans majorité pourrait se retrouver bloqué, incapable de faire voter même le budget."
+    }
+  ]
+}
