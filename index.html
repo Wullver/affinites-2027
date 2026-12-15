@@ -39,6 +39,21 @@
     --dose: 11%;
     --voile: rgba(255, 255, 255, .6);
     --gris: #8A919C;
+    /* Couleurs des thèmes, choisies pour être parlantes */
+    --t-eco: #5767D9;   /* économie et emploi : indigo, l'entreprise */
+    --t-fis: #E0A81E;   /* fiscalité : or, l'argent */
+    --t-sante: #E0504A; /* santé : rouge, la croix des secours */
+    --t-edu: #9B6BDB;   /* éducation : violet, le savoir */
+    --t-env: #3DAA5C;   /* environnement : vert, l'écologie */
+    --t-secu: #34508A;  /* sécurité et justice : bleu marine, la police */
+    --t-immi: #1FA3B0;  /* immigration : turquoise, le voyage */
+    --t-eur: #3D5BD9;   /* Europe : bleu du drapeau européen */
+    --t-inst: #9E2B4A;  /* institutions : bordeaux, le velours de l'hémicycle */
+    --t-retr: #9AA3AE;  /* retraites : gris argent */
+    --t-log: #C8603A;   /* logement : brique */
+    --t-agri: #8B5E3C;  /* agriculture : brun, la terre */
+    --t-def: #7A8450;   /* défense : kaki */
+    --t-soc: #E06AA6;   /* société : rose */
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -61,6 +76,12 @@
       --dose: 7%;
       --voile: rgba(0, 0, 0, .25);
       --gris: #6B737E;
+      --t-eco: #8592F0;
+      --t-secu: #6F8FD0;
+      --t-eur: #7D93F2;
+      --t-inst: #D0607E;
+      --t-agri: #B98560;
+      --t-def: #A3AD73;
     }
   }
 
@@ -386,7 +407,7 @@
     NOMS_THEMES = {}; SUR = {}; COULEUR_THEME = {};
     Q.themes.forEach(function (t, i) {
       NOMS_THEMES[t.id] = t.nom; SUR[t.id] = t.sur || t.nom.toLowerCase();
-      COULEUR_THEME[t.id] = 'var(--c' + ((i % 7) + 1) + ')';
+      COULEUR_THEME[t.id] = 'var(--t-' + t.id + ', var(--c' + ((i % 7) + 1) + '))';
     });
     demarrer();
   }
