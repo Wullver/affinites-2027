@@ -283,6 +283,9 @@
 
   /* Résultats */
   .resultats h1 { font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.1; margin: 28px 0 12px; letter-spacing: -.01em; }
+  /* En-tête et boutons des résultats centrés, comme l'accueil */
+  .resultats > h1, .resultats > .chapo { text-align: center; margin-left: auto; margin-right: auto; text-wrap: balance; }
+  .resultats > .actions { justify-content: center; }
   .feuille { background: var(--papier); border-radius: 4px; box-shadow: var(--ombre); border-top: 10px solid var(--bande, var(--encre)); padding: 8px 22px; margin-top: 32px; }
   .qui { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .avatar {
