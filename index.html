@@ -258,8 +258,11 @@
   .depliant { margin-top: 14px; }
   .depliant > summary { color: var(--encre); }
   .vue-ensemble { margin: 14px 0 6px; font-size: 1.0625rem; font-weight: 700; line-height: 1.45; }
-  .t-resume { padding: 18px 0; }
-  .t-resume + .t-resume { border-top: 1px solid var(--trait); }
+  .t-resume {
+    margin-top: 14px; padding: 14px 16px 16px; border-radius: 4px;
+    background: color-mix(in srgb, var(--ct) 10%, var(--papier));
+    border-left: 6px solid var(--ct);
+  }
   .t-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .t-tete h3 { margin: 0; font-size: 1.0625rem; }
   .niveau { font-size: .8125rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
@@ -274,7 +277,7 @@
   .depliant.plus { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--trait); }
 
   .theme { margin: 28px 0 0; }
-  .theme h3 { font-size: 1.0625rem; margin: 0 0 12px; }
+  .theme h3 { font-size: 1.0625rem; margin: 0 0 12px; padding-left: 10px; border-left: 6px solid var(--ct, var(--trait)); }
   .colonnes { display: grid; grid-template-columns: 1fr; gap: 14px; }
   @media (min-width: 560px) { .colonnes { grid-template-columns: 1fr 1fr; } }
   .col { border-radius: 4px; padding: 14px 16px; }
@@ -318,7 +321,7 @@
   var CLE = 'affinites2027';
   var app = document.getElementById('app');
   var DEMO = new URLSearchParams(location.search).has('demo');
-  var Q, C, QMAP, THEMES, NOMS_THEMES, SUR;
+  var Q, C, QMAP, THEMES, NOMS_THEMES, SUR, COULEUR_THEME;
   var etat = { ordre: [], reponses: {}, index: 0, comprendre: false };
 
   var ICONES = {
@@ -380,8 +383,11 @@
     Q = q; C = c;
     QMAP = {}; Q.questions.forEach(function (x) { QMAP[x.id] = x; });
     THEMES = Q.themes.map(function (t) { return t.id; });
-    NOMS_THEMES = {}; SUR = {};
-    Q.themes.forEach(function (t) { NOMS_THEMES[t.id] = t.nom; SUR[t.id] = t.sur || t.nom.toLowerCase(); });
+    NOMS_THEMES = {}; SUR = {}; COULEUR_THEME = {};
+    Q.themes.forEach(function (t, i) {
+      NOMS_THEMES[t.id] = t.nom; SUR[t.id] = t.sur || t.nom.toLowerCase();
+      COULEUR_THEME[t.id] = 'var(--c' + ((i % 7) + 1) + ')';
+    });
     demarrer();
   }
 
@@ -623,7 +629,7 @@
     blocs.forEach(function (b) {
       var niv = niveau(b.ac.length, b.n);
       var wA = 100 * b.r;
-      html += '<section class="t-resume">' +
+      html += '<section class="t-resume" style="--ct:' + COULEUR_THEME[b.t] + '">' +
         '<div class="t-tete"><h3>' + esc(NOMS_THEMES[b.t]) + '</h3><span class="niveau ' + niv.cle + '">' + niv.libelle + '</span></div>' +
         '<div class="mini-jauge" aria-hidden="true"><span class="j-accord" style="width:' + wA + '%"></span><span class="j-desaccord" style="width:' + (100 - wA) + '%"></span></div>' +
         '<p>' + paragrapheTheme(b.t, b.ac, b.de) + '</p></section>';
@@ -655,7 +661,7 @@
         return '<div class="col ' + type + '"><h4>' + ICONES[type] + titre + ' (' + liste.length + ')</h4>' +
           (liste.length ? '<ul>' + items + '</ul>' : '<p class="vide">Aucune question</p>') + '</div>';
       };
-      html += '<section class="theme"><h3>' + esc(NOMS_THEMES[t]) + '</h3><div class="colonnes">' +
+      html += '<section class="theme" style="--ct:' + COULEUR_THEME[t] + '"><h3>' + esc(NOMS_THEMES[t]) + '</h3><div class="colonnes">' +
         col(ac, 'accord', 'D\'accord') + col(de, 'desaccord', 'Pas d\'accord') + '</div></section>';
     });
     if (a.neutres) {
