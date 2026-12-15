@@ -144,7 +144,7 @@
   /* Accueil */
   .eventail { position: relative; height: 112px; width: 260px; margin: 26px 0 0; }
   .eventail span {
-    position: absolute; bottom: 0; left: calc(50px + var(--i) * 26px);
+    position: absolute; bottom: 0; left: calc(44px + var(--i) * 22px);
     width: 62px; height: 86px; border-radius: 4px;
     background: var(--papier); border: 1.5px solid var(--encre); border-top: 7px solid var(--c);
     transform-origin: 50% 120%; transform: rotate(var(--r));
@@ -160,9 +160,11 @@
   .eventail span::after { top: 22px; right: 22px; }
   @keyframes deplie { from { transform: rotate(0deg) translateY(10px); opacity: 0; } }
   .accueil h1 {
-    font-size: clamp(2.1rem, 8vw, 3.25rem); line-height: 1.05;
-    margin: 22px 0 18px; letter-spacing: -.015em; max-width: 12ch;
+    font-size: clamp(1.4rem, 7.9vw, 3.4rem); line-height: 1.1;
+    margin: 22px 0 18px; letter-spacing: -.015em;
   }
+  /* Une ligne chacune, jamais coupée */
+  .accueil h1 span { display: block; white-space: nowrap; }
   .regles { padding: 0; margin: 24px 0 0; list-style: none; max-width: 34em; }
   .regles li { padding: 14px 0 14px 26px; border-top: 1px solid color-mix(in srgb, var(--encre) 18%, transparent); position: relative; }
   .regles li::before {
@@ -474,7 +476,7 @@
     app.innerHTML =
       '<section class="accueil">' +
         '<div class="eventail" aria-hidden="true">' + eventail + '</div>' +
-        '<h1>Avec qui es-tu d\'accord&nbsp;?</h1>' +
+        '<h1><span>Avec qui es-tu d\'accord</span><span>RÉELLEMENT&nbsp;?</span></h1>' +
         '<p class="chapo">' + total + ' questions, une réponse par oui ou par non. À la fin, tu vois avec quels candidats à la présidentielle 2027 tu es le plus souvent d\'accord, et sur quels sujets.</p>' +
         '<ul class="regles">' +
           '<li>Ni nom de candidat ni thème pendant les questions, pour que rien n\'influence ta réponse.</li>' +
