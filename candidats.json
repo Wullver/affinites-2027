@@ -7,6 +7,7 @@
       "nom": "Jean Bon",
       "etiquette": "Les Gourmands",
       "resume": "Veut alléger les charges des entreprises et miser sur une Europe plus forte.",
+      "avatar": "avatars/jean-bon.svg",
       "positions": {
         "eco-smic": "non",
         "eco-cotisations": "oui",
@@ -60,6 +61,7 @@
       "nom": "Sarah Croche",
       "etiquette": "Allô Citoyens",
       "resume": "Veut augmenter les salaires, taxer les plus riches et rendre la parole aux citoyens.",
+      "avatar": "avatars/sarah-croche.svg",
       "positions": {
         "eco-smic": "oui",
         "eco-cotisations": "non",
@@ -114,6 +116,7 @@
       "nom": "Alain Proviste",
       "etiquette": "Coalition du Plan B",
       "resume": "Veut durcir les règles de l'immigration et reprendre la main face à Bruxelles.",
+      "avatar": "avatars/alain-proviste.svg",
       "positions": {
         "eco-smic": "oui",
         "eco-chomage": "oui",
@@ -161,6 +164,7 @@
       "nom": "Annie Versaire",
       "etiquette": "Le Parti de la Fête",
       "resume": "Met l'écologie au centre de tout : énergies renouvelables, sobriété et justice sociale.",
+      "avatar": "avatars/annie-versaire.svg",
       "positions": {
         "eco-smic": "oui",
         "eco-cotisations": "non",
@@ -203,6 +207,7 @@
       "nom": "Paul Ochon",
       "etiquette": "Mouvement Polochon",
       "resume": "Veut moins d'impôts, moins de dépenses publiques et plus de fermeté.",
+      "avatar": "avatars/paul-ochon.svg",
       "positions": {
         "eco-smic": "non",
         "eco-cotisations": "oui",
@@ -258,6 +263,7 @@
       "nom": "Agathe Zeblouse",
       "etiquette": "Atelier Zeblouse",
       "resume": "Défend les services publics, l'Europe et une transition écologique progressive.",
+      "avatar": "avatars/agathe-zeblouse.svg",
       "positions": {
         "eco-smic": "oui",
         "eco-cotisations": "non",
@@ -295,6 +301,7 @@
       "nom": "Jacques Célère",
       "etiquette": "Les Pressés",
       "resume": "Veut tout réformer, et vite : le travail, l'école et les institutions.",
+      "avatar": "avatars/jacques-celere.svg",
       "positions": {
         "eco-smic": "non",
         "eco-cotisations": "oui",
@@ -331,6 +338,7 @@
       "nom": "Anne Onyme",
       "etiquette": "Collectif Sans Nom",
       "resume": "N'a pas encore publié son programme : seulement quelques prises de position.",
+      "avatar": "avatars/anne-onyme.svg",
       "positions": {
         "eco-smic": "oui",
         "eco-cotisations": "non",

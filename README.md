@@ -43,6 +43,7 @@ Les réponses de chacun restent dans son navigateur. Rien n'est envoyé nulle pa
   "nom": "Prénom Nom",
   "etiquette": "Parti",
   "resume": "Une phrase neutre sur ses grandes orientations, affichée sur l'accueil.",
+  "avatar": "avatars/nom-du-candidat.svg",
   "positions": { "eco-smic": "oui", "fis-isf": "non" },
   "sources": { "eco-smic": "https://lien-vers-le-programme", "fis-isf": "https://..." }
 }
@@ -50,6 +51,7 @@ Les réponses de chacun restent dans son navigateur. Rien n'est envoyé nulle pa
 
 - `positions` : `"oui"` ou `"non"` pour chaque question où le candidat a pris position. Une question absente veut dire « pas de position » : elle ne compte pas dans son score et apparaît dans le bloc gris.
 - `sources` : un lien vers le programme ou la déclaration officielle pour chaque position.
+- `avatar` (facultatif) : une image dans le dossier `avatars/`. Sans avatar, la pastille affiche les initiales.
 - La couleur de la pastille de chaque candidat dépend seulement de sa place dans le fichier, pas de son parti. Sur l'accueil, les candidats sont classés par ordre alphabétique de nom.
 
 ## Résumé par thème
