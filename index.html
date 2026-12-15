@@ -178,7 +178,7 @@
     background: color-mix(in srgb, var(--c) 20%, var(--papier));
     border-top: 5px solid var(--c);
   }
-  .arg.pour, .ticket-oui { --c: var(--c3); }
+  .arg.pour, .ticket-oui { --c: var(--c2); }
   .arg.contre, .ticket-non { --c: var(--c5); }
   .arg-titre { margin: 0 0 4px; font-weight: 700; }
   .arg p:last-child { margin: 0; font-size: .9375rem; line-height: 1.45; }
@@ -460,7 +460,7 @@
     var q = QMAP[etat.ordre[etat.index]];
     var rep = etat.reponses[q.id];
     teinte((etat.index % 7) + 1, ((etat.index + 3) % 7) + 1);
-    // Pour à gauche au-dessus de « Oui », Contre à droite au-dessus de « Non », chacun avec sa couleur
+    // Pour à gauche au-dessus de « Oui », Contre à droite au-dessus de « Non ». Jaune et lilas : deux couleurs sans sens « bon » ou « mauvais ».
     var debat = '<div class="debat">' +
       '<div class="arg pour"><p class="arg-titre">Pour</p><p>' + esc(q.pour) + '</p></div>' +
       '<div class="arg contre"><p class="arg-titre">Contre</p><p>' + esc(q.contre) + '</p></div></div>';
