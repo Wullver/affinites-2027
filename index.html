@@ -238,7 +238,7 @@
   .score-rond {
     position: relative; flex: none; width: 80px; height: 80px; border-radius: 50%;
     display: grid; place-items: center; border: 1.5px solid var(--encre);
-    background: conic-gradient(var(--accord-barre) 0 calc(var(--p) * 1%), var(--desaccord-barre) 0);
+    background: var(--bande, var(--c2));
   }
   .score-rond::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--papier); border: 1.5px solid var(--encre); }
   .score-rond span { position: relative; font-size: 1.35rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
