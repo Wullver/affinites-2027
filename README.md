@@ -3,6 +3,11 @@
 Un questionnaire en oui / non / sans avis pour voir avec quels candidats à la présidentielle 2027 on est le plus souvent d'accord, et sur quels sujets. L'appli ne dit pas pour qui voter.
 
 **Ouvrir l'appli :** https://wullver.github.io/affinites-2027/
+## Installer sur le téléphone
+
+- **iPhone** : ouvrir le lien dans Safari → Partager → « Sur l'écran d'accueil ».
+- **Android** : ouvrir le lien dans Chrome → menu ⋮ → « Installer l'application ».
+
 **Voir un exemple de résultats (réponses au hasard, rien n'est enregistré) :** https://wullver.github.io/affinites-2027/?demo
 
 ## Comment c'est rangé
@@ -12,6 +17,8 @@ Un questionnaire en oui / non / sans avis pour voir avec quels candidats à la p
 | `index.html` | L'appli entière : questionnaire, calcul et résultats. |
 | `questions.json` | Les thèmes et les questions, avec leur explication. |
 | `candidats.json` | Les candidats et leur position sur chaque question. |
+| `sw.js` | Le mode hors ligne. |
+| `manifest.webmanifest`, `icon*` | Le nom et l'icône quand l'appli est installée. |
 
 Les réponses de chacun restent dans son navigateur. Rien n'est envoyé nulle part.
 

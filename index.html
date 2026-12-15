@@ -7,6 +7,10 @@
 <meta name="description" content="Réponds à des questions par oui ou par non et découvre avec quels candidats à la présidentielle 2027 tu es le plus souvent d'accord.">
 <meta name="theme-color" content="#E4E7EA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16191E" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Affinités">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -848,6 +852,10 @@
   });
 
   charger();
+
+  if ('serviceWorker' in navigator) {
+    try { navigator.serviceWorker.register('sw.js'); } catch (e) { /* hors ligne indisponible */ }
+  }
 })();
 </script>
 </body>
