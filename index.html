@@ -273,8 +273,13 @@
   .depliant > summary { color: var(--encre); }
   .vue-ensemble { margin: 14px 0 6px; font-size: 1.0625rem; font-weight: 700; line-height: 1.45; }
   .t-resume {
-    margin-top: 22px; padding: 2px 0 4px 16px;
+    position: relative; margin-top: 22px; padding: 2px 0 4px 16px;
     border-left: 6px solid var(--ct);
+  }
+  .t-resume + .t-resume { margin-top: 32px; }
+  .t-resume + .t-resume::before {
+    content: ""; position: absolute; left: -6px; right: 0; top: -17px;
+    border-top: 1px solid var(--trait);
   }
   .t-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .t-tete h3 { margin: 0; font-size: 1.0625rem; }
