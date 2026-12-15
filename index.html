@@ -331,6 +331,9 @@
   }
   .t-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .t-tete h3 { margin: 0; font-size: 1.0625rem; }
+  /* Titre du thème dans sa couleur, assombrie en mode clair pour rester lisible */
+  .t-tete h3, .theme h3 { color: color-mix(in srgb, var(--ct) 72%, #1C2028); }
+  @media (prefers-color-scheme: dark) { .t-tete h3, .theme h3 { color: var(--ct); } }
   .niveau { font-size: .8125rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
   .niveau.proche { background: var(--accord-fond); color: var(--accord); }
   .niveau.eloigne { background: var(--desaccord-fond); color: var(--desaccord); }
