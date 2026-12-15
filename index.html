@@ -192,7 +192,9 @@
   .accueil .entree .regles { margin-left: auto; margin-right: auto; }
   .accueil .entree .regles li { padding-left: 0; padding-right: 0; }
   .accueil .entree .regles li::before { display: none; }
-  .accueil .entree .actions { justify-content: center; }
+  .accueil .entree .actions { justify-content: center; margin-top: 44px; }
+  /* Ferme la liste par un trait, comme entre les points */
+  .accueil .entree .regles li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--encre) 18%, transparent); }
   .accueil .entree .chapo, .accueil .entree .regles li { text-wrap: balance; }
   .candidats { margin-top: 56px; padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--encre) 18%, transparent); }
   .candidats h2 { margin: 0; font-size: 1.5rem; text-align: center; }
