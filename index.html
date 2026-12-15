@@ -125,10 +125,10 @@
     border: 1.5px solid var(--encre); border-radius: 6px;
     background: transparent; cursor: pointer; font-weight: 700; text-decoration: none;
   }
-  .btn-principal { background: var(--encre); color: var(--papier); box-shadow: 4px 4px 0 var(--accent, var(--c2)); }
+  .btn-principal { background: var(--encre); color: var(--papier); }
   .btn { transition: transform .12s ease, box-shadow .12s ease; }
-  .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--accent, var(--c2)); }
-  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent, var(--c2)); }
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--ombre); }
+  .btn:active { transform: translateY(1px); box-shadow: none; }
   .lien {
     background: none; border: 0; padding: 8px 0; cursor: pointer;
     text-decoration: underline; text-underline-offset: 3px; color: var(--encre-douce);
@@ -146,7 +146,7 @@
   .eventail span {
     position: absolute; bottom: 0; left: calc(50px + var(--i) * 26px);
     width: 62px; height: 86px; border-radius: 4px;
-    background: var(--c); border: 1.5px solid var(--encre);
+    background: var(--papier); border: 1.5px solid var(--encre); border-top: 7px solid var(--c);
     transform-origin: 50% 120%; transform: rotate(var(--r));
     box-shadow: 2px 2px 0 rgba(28, 32, 40, .18);
     animation: deplie .6s cubic-bezier(.2, .8, .3, 1.2) both;
@@ -154,10 +154,10 @@
   }
   .eventail span::before, .eventail span::after {
     content: ""; position: absolute; left: 10px; right: 10px; height: 4px; border-radius: 2px;
-    background: rgba(28, 32, 40, .28);
+    background: var(--trait);
   }
-  .eventail span::before { top: 16px; }
-  .eventail span::after { top: 26px; right: 22px; }
+  .eventail span::before { top: 12px; }
+  .eventail span::after { top: 22px; right: 22px; }
   @keyframes deplie { from { transform: rotate(0deg) translateY(10px); opacity: 0; } }
   .accueil h1 {
     font-size: clamp(2.1rem, 8vw, 3.25rem); line-height: 1.05;
