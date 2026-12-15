@@ -172,7 +172,17 @@
   .bulletin.sort { opacity: 0; transform: translateY(-6px); transition: opacity .2s ease-in, transform .2s ease-in; }
   @keyframes entre { from { opacity: 0; transform: translateY(10px); } }
 
-  .comprendre { margin: 14px 0 0; }
+  .debat { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .arg {
+    border-radius: 4px; padding: 10px 12px 12px;
+    background: color-mix(in srgb, var(--c) 20%, var(--papier));
+    border-top: 5px solid var(--c);
+  }
+  .arg.pour { --c: var(--c3); }
+  .arg.contre { --c: var(--c5); }
+  .arg-titre { margin: 0 0 4px; font-weight: 700; }
+  .arg p:last-child { margin: 0; font-size: .9375rem; line-height: 1.45; }
+  .comprendre { margin: 12px 0 0; }
   .comprendre summary, .depliant > summary {
     cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px;
     padding: 8px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
@@ -188,15 +198,19 @@
   .comprendre dd { margin: 0 0 12px; }
   .comprendre dd:last-child { margin-bottom: 4px; }
 
-  .choix { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
   .ticket {
     min-height: 68px; border-radius: 4px; cursor: pointer;
     background: var(--papier); border: 1.5px solid var(--encre);
     font-size: 1.3rem; font-weight: 700;
     transition: transform .12s ease, box-shadow .12s ease, opacity .2s ease;
   }
-  .ticket-neutre { border-style: dashed; border-color: var(--encre-douce); color: var(--encre-douce); font-size: 1.05rem; font-weight: 400; }
-  .ticket:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--bande, var(--encre)); background: color-mix(in srgb, var(--bande, var(--papier)) 22%, var(--papier)); }
+  .ticket-neutre {
+    grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); min-height: 52px;
+    border-style: dashed; border-color: var(--encre-douce); color: var(--encre-douce); font-size: 1.05rem; font-weight: 400;
+  }
+  .ticket:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px 0 var(--encre); background: color-mix(in srgb, var(--bande, var(--c2)) 60%, var(--papier)); }
+  .ticket-neutre:hover { background: var(--neutre-fond); box-shadow: 3px 3px 0 var(--encre-douce); }
   .ticket[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-style: solid; border-color: var(--encre); }
   .ticket.glisse { transform: translateY(16px); opacity: 0; }
   .ticket:disabled { cursor: default; }
@@ -426,7 +440,7 @@
         '<p class="chapo">' + total + ' questions, une réponse par oui ou par non. À la fin, tu vois avec quels candidats à la présidentielle 2027 tu es le plus souvent d\'accord, et sur quels sujets.</p>' +
         '<ul class="regles">' +
           '<li>Ni nom de candidat ni thème pendant les questions, pour que rien n\'influence ta réponse.</li>' +
-          '<li>Chaque question s\'explique en un clic : ce que ça changerait, un argument pour, un argument contre.</li>' +
+          '<li>Chaque question affiche un argument pour et un argument contre, avec plus de détails en un clic.</li>' +
           '<li>« Sans avis » est toujours possible et ne compte pas dans le score.</li>' +
           '<li>Tes réponses restent sur ton appareil. Tu peux t\'arrêter et reprendre plus tard.</li>' +
           '<li>L\'appli ne dit pas pour qui voter : elle montre où tu es d\'accord avec chacun, et où tu ne l\'es pas.</li>' +
@@ -443,11 +457,13 @@
     var q = QMAP[etat.ordre[etat.index]];
     var rep = etat.reponses[q.id];
     teinte((etat.index % 7) + 1, ((etat.index + 3) % 7) + 1);
-    var expl = (q.change ? '<dt>Ce que ça change</dt><dd>' + esc(q.change) + '</dd>' : '') +
-      '<dt>Pour</dt><dd>' + esc(q.pour) + '</dd>' +
-      '<dt>Contre</dt><dd>' + esc(q.contre) + '</dd>' +
-      (q.details ? '<dt>Plus de détails</dt><dd>' + esc(q.details) + '</dd>' : '');
-    var choix = [['oui', 'Oui'], ['non', 'Non'], ['neutre', 'Sans avis']].map(function (c) {
+    // Contre à gauche au-dessus de « Non », Pour à droite au-dessus de « Oui »
+    var debat = '<div class="debat">' +
+      '<div class="arg contre"><p class="arg-titre">Contre</p><p>' + esc(q.contre) + '</p></div>' +
+      '<div class="arg pour"><p class="arg-titre">Pour</p><p>' + esc(q.pour) + '</p></div></div>';
+    var plus = (q.change ? '<dt>Ce que ça change</dt><dd>' + esc(q.change) + '</dd>' : '') +
+      (q.details ? '<dt>Exemples et chiffres</dt><dd>' + esc(q.details) + '</dd>' : '');
+    var choix = [['non', 'Non'], ['oui', 'Oui'], ['neutre', 'Sans avis']].map(function (c) {
       return '<button class="ticket ticket-' + c[0] + '" data-rep="' + c[0] + '" aria-pressed="' + (rep === c[0]) + '">' + c[1] + '</button>';
     }).join('');
     app.innerHTML =
@@ -456,14 +472,15 @@
           '<span style="width:' + (100 * etat.index / total) + '%"></span></div>' +
         '<p class="compteur">Question ' + (etat.index + 1) + ' sur ' + total + '</p>' +
         '<article class="bulletin' + (anime ? ' entre' : '') + '"><h1 id="q" tabindex="-1">' + esc(q.texte) + '</h1></article>' +
-        '<details class="comprendre"' + (etat.comprendre ? ' open' : '') + '><summary>Comprendre la question</summary><dl>' + expl + '</dl></details>' +
+        debat +
+        (plus ? '<details class="comprendre"' + (etat.comprendre ? ' open' : '') + '><summary>Plus de détails</summary><dl>' + plus + '</dl></details>' : '') +
         '<div class="choix" role="group" aria-labelledby="q">' + choix + '</div>' +
         '<nav class="nav-q" aria-label="Navigation">' +
           (etat.index > 0 ? '<button class="lien" data-act="precedente">Question précédente</button>' : '<button class="lien" data-act="accueil">Retour à l\'accueil</button>') +
         '</nav>' +
       '</section>';
     var d = app.querySelector('.comprendre');
-    d.addEventListener('toggle', function () { etat.comprendre = d.open; sauver(); });
+    if (d) d.addEventListener('toggle', function () { etat.comprendre = d.open; sauver(); });
     if (anime) app.querySelector('#q').focus({ preventScroll: true });
   }
 
