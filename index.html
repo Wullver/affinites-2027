@@ -235,8 +235,14 @@
   .cand-tete { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .cand h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
   .etiquette { margin: 2px 0 0; color: var(--encre-douce); font-size: .875rem; }
-  .pct { font-size: 2.1rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .pct small { font-size: 1.1rem; }
+  .score-rond {
+    position: relative; flex: none; width: 80px; height: 80px; border-radius: 50%;
+    display: grid; place-items: center; border: 1.5px solid var(--encre);
+    background: conic-gradient(var(--accord-barre) 0 calc(var(--p) * 1%), var(--desaccord-barre) 0);
+  }
+  .score-rond::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--papier); border: 1.5px solid var(--encre); }
+  .score-rond span { position: relative; font-size: 1.35rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .score-rond small { font-size: .8rem; }
   .pct-vide { font-size: .9375rem; color: var(--encre-douce); text-align: right; max-width: 12em; }
   .jauge { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--neutre-fond); margin: 18px 0 12px; }
   .jauge .j-accord { background: var(--accord-barre); }
@@ -245,7 +251,9 @@
   .pastille { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
   .pastille.accord { background: var(--accord-barre); }
   .pastille.desaccord { background: var(--desaccord-barre); }
-  .chiffres span { white-space: nowrap; margin-right: 14px; }
+  .chiffres-barre { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chiffres-barre span { white-space: nowrap; }
+  .explication { line-height: 1.45; }
 
   .depliant { margin-top: 14px; }
   .depliant > summary { color: var(--encre); }
@@ -685,11 +693,17 @@
         chiffres = '<p class="chiffres">' + esc(c.nom) + ' a pris position sur ' + a.prononce + ' questions sur ' + total + '.</p>';
       } else {
         var wA = 100 * a.accord.length / a.compare;
-        score = '<p class="pct" aria-label="' + a.pct + ' pour cent d\'accord">' + a.pct + '<small>&nbsp;%</small></p>';
+        score = '<div class="score-rond" style="--p:' + wA + '" role="img" aria-label="' + a.pct + ' pour cent d\'accord"><span>' + a.pct + '<small>&nbsp;%</small></span></div>';
         jauge = '<div class="jauge" aria-hidden="true"><span class="j-accord" style="width:' + wA + '%"></span><span class="j-desaccord" style="width:' + (100 - wA) + '%"></span></div>';
-        chiffres = '<p class="chiffres"><span><i class="pastille accord"></i>D\'accord sur ' + a.accord.length + '</span>' +
+        // Ce qui n'est pas compté : questions sans position du candidat, ou sans avis / sans réponse de la personne
+        var reste = total - a.compare, sp = a.sansPosition.length, autres = reste - sp, raisons = [];
+        if (sp) raisons.push(esc(c.nom) + ' n\'a pas pris position sur ' + sp);
+        if (autres) raisons.push((n < total ? 'tu n\'as pas répondu ou tu étais sans avis sur ' : 'tu étais sans avis sur ') + autres);
+        var explication = 'Score basé sur ' + a.compare + ' questions sur ' + total + '.' +
+          (reste ? (reste === 1 ? ' L\'autre ne compte pas : ' : ' Les ' + reste + ' autres ne comptent pas : ') + raisons.join(', et ') + '.' : '');
+        chiffres = '<p class="chiffres chiffres-barre"><span><i class="pastille accord"></i>D\'accord sur ' + a.accord.length + '</span>' +
           '<span><i class="pastille desaccord"></i>Pas d\'accord sur ' + a.desaccord.length + '</span></p>' +
-          '<p class="chiffres">Calculé sur ' + a.compare + ' questions sur ' + total + '.</p>';
+          '<p class="chiffres explication">' + explication + '</p>';
         depli = '<details class="depliant"><summary>Voir le résumé</summary>' +
           resumeThemes(a) +
           '<details class="depliant plus"><summary>Plus de détails</summary>' + detail(a) + '</details>' +
