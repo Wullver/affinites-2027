@@ -498,7 +498,9 @@
     return 'var(--c' + ((i % 8) + 1) + ')';
   }
   function avatar(c) {
-    var contenu = c.avatar ? '<img src="' + esc(c.avatar) + '" alt="" loading="lazy">' : esc(initiales(c.nom));
+    // ?v= force le navigateur à recharger l'image quand le fichier des candidats change de version
+    var src = c.avatar ? c.avatar + (C.version ? '?v=' + encodeURIComponent(C.version) : '') : '';
+    var contenu = src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : esc(initiales(c.nom));
     return '<span class="avatar" aria-hidden="true" style="--c:' + couleurCandidat(c) + '">' + contenu + '</span>';
   }
   function listeCandidats() {
