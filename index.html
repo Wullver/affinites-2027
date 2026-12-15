@@ -36,7 +36,7 @@
     --c6: #FF8FC2;
     --c7: #B9DC4F;
     --base: #FFFFFF;
-    --dose: 26%;
+    --dose: 11%;
     --voile: rgba(255, 255, 255, .6);
   }
   @media (prefers-color-scheme: dark) {
@@ -57,7 +57,7 @@
       --focus: #8DB8EE;
       --ombre: 0 10px 28px -14px rgba(0, 0, 0, .7);
       --base: #14171C;
-      --dose: 14%;
+      --dose: 7%;
       --voile: rgba(0, 0, 0, .25);
     }
   }
@@ -67,8 +67,7 @@
   body {
     margin: 0;
     background: var(--table);
-    background: color-mix(in srgb, var(--teinte, #C9CED6) var(--dose), var(--base));
-    transition: background-color .45s ease;
+    background: color-mix(in srgb, var(--c5) var(--dose), var(--base));
     color: var(--encre);
     font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 1.0625rem;
@@ -146,21 +145,17 @@
   .regles li { padding: 10px 0 10px 30px; border-top: 1px solid color-mix(in srgb, var(--encre) 18%, transparent); position: relative; }
   .regles li::before {
     content: ""; position: absolute; left: 3px; top: 17px;
-    width: 13px; height: 13px; border: 1.5px solid var(--encre); border-radius: 3px; background: var(--c1);
+    width: 13px; height: 13px; border: 1.5px solid var(--encre); border-radius: 3px;
   }
-  .regles li:nth-child(2)::before { background: var(--c2); }
-  .regles li:nth-child(3)::before { background: var(--c3); }
-  .regles li:nth-child(4)::before { background: var(--c4); }
-  .regles li:nth-child(5)::before { background: var(--c6); }
   .avancement { width: 100%; margin: 0; color: var(--encre-douce); }
 
   /* Question */
   .progression { height: 10px; background: var(--voile); border: 1.5px solid var(--encre); border-radius: 6px; overflow: hidden; margin-top: 12px; }
-  .progression span { display: block; height: 100%; background: var(--teinte, var(--encre)); transition: width .25s ease, background-color .45s ease; }
+  .progression span { display: block; height: 100%; background: var(--bande, var(--encre)); transition: width .25s ease, background-color .45s ease; }
   .compteur { color: var(--encre-douce); font-size: .9375rem; margin: 10px 0 16px; font-variant-numeric: tabular-nums; }
   .bulletin {
     background: var(--papier); border-radius: 4px; box-shadow: var(--ombre);
-    border-top: 10px solid var(--teinte, var(--encre));
+    border-top: 10px solid var(--bande, var(--encre));
     min-height: 13.5rem; padding: 32px 24px 36px;
     display: flex; align-items: center; justify-content: center; text-align: center;
     position: relative;
@@ -188,7 +183,7 @@
     transform: rotate(-45deg); transition: transform .15s ease; flex: none;
   }
   .comprendre[open] > summary::before, .depliant[open] > summary::before { transform: rotate(45deg); }
-  .comprendre dl { margin: 6px 0 0; padding: 4px 0 4px 16px; border-left: 4px solid var(--teinte, var(--trait)); max-width: 36em; }
+  .comprendre dl { margin: 6px 0 0; padding: 4px 0 4px 16px; border-left: 4px solid var(--bande, var(--trait)); max-width: 36em; }
   .comprendre dt { font-weight: 700; font-size: .9375rem; }
   .comprendre dd { margin: 0 0 12px; }
   .comprendre dd:last-child { margin-bottom: 4px; }
@@ -201,7 +196,7 @@
     transition: transform .12s ease, box-shadow .12s ease, opacity .2s ease;
   }
   .ticket-neutre { border-style: dashed; border-color: var(--encre-douce); color: var(--encre-douce); font-size: 1.05rem; font-weight: 400; }
-  .ticket:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--teinte, var(--encre)); background: color-mix(in srgb, var(--teinte, var(--papier)) 22%, var(--papier)); }
+  .ticket:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--bande, var(--encre)); background: color-mix(in srgb, var(--bande, var(--papier)) 22%, var(--papier)); }
   .ticket[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-style: solid; border-color: var(--encre); }
   .ticket.glisse { transform: translateY(16px); opacity: 0; }
   .ticket:disabled { cursor: default; }
@@ -209,7 +204,7 @@
 
   /* Résultats */
   .resultats h1 { font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.1; margin: 28px 0 12px; letter-spacing: -.01em; }
-  .feuille { background: var(--papier); border-radius: 4px; box-shadow: var(--ombre); border-top: 10px solid var(--teinte, var(--encre)); padding: 4px 20px; margin-top: 24px; }
+  .feuille { background: var(--papier); border-radius: 4px; box-shadow: var(--ombre); border-top: 10px solid var(--bande, var(--encre)); padding: 4px 20px; margin-top: 24px; }
   .qui { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .avatar {
     flex: none; width: 44px; height: 44px; border-radius: 50%;
@@ -319,10 +314,9 @@
     }
     return a;
   }
-  // Couleur de fond de l'écran (teinte) et couleur des ombres de boutons (accent), prises dans la palette.
+  // Couleur de la bande du bulletin et de la barre de progression, prise dans la palette.
   function teinte(n, accent) {
-    document.body.style.setProperty('--teinte', 'var(--c' + n + ')');
-    document.body.style.setProperty('--accent', 'var(--c' + accent + ')');
+    document.body.style.setProperty('--bande', 'var(--c' + n + ')');
   }
   function initiales(nom) {
     var mots = String(nom).trim().split(/\s+/);
