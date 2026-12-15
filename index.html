@@ -35,6 +35,7 @@
     --c5: #B49CFF;
     --c6: #FF8FC2;
     --c7: #B9DC4F;
+    --c8: #CFA77F;
     --base: #FFFFFF;
     --dose: 11%;
     --voile: rgba(255, 255, 255, .6);
@@ -98,7 +99,7 @@
     display: flex;
     flex-direction: column;
   }
-  .page { width: 100%; max-width: 40rem; margin: 0 auto; padding: 0 16px; }
+  .page { width: 100%; max-width: 40rem; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
   button { font: inherit; color: inherit; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
@@ -164,13 +165,28 @@
     margin: 22px 0 18px; letter-spacing: -.015em;
   }
   /* Une ligne chacune, jamais coupée */
+  .accueil h1 { width: fit-content; max-width: 100%; }
   .accueil h1 span { display: block; white-space: nowrap; }
+  /* « RÉELLEMENT ? » centré sous la première ligne */
+  .accueil h1 span + span { text-align: center; }
   .regles { padding: 0; margin: 24px 0 0; list-style: none; max-width: 34em; }
   .regles li { padding: 14px 0 14px 26px; border-top: 1px solid color-mix(in srgb, var(--encre) 18%, transparent); position: relative; }
   .regles li::before {
     content: ""; position: absolute; left: 6px; top: 25px;
     width: 7px; height: 7px; border-radius: 50%; background: var(--encre-douce);
   }
+  .candidats { margin-top: 56px; padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--encre) 18%, transparent); }
+  .candidats h2 { margin: 0; font-size: 1.5rem; }
+  .candidats-note { margin: 4px 0 0; color: var(--encre-douce); font-size: .9375rem; }
+  .cartes-candidats { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 600px) { .cartes-candidats { grid-template-columns: 1fr 1fr; } }
+  .carte-candidat {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--papier); border-radius: 4px; box-shadow: var(--ombre); padding: 16px;
+  }
+  .carte-candidat h3 { margin: 0; font-size: 1.0625rem; line-height: 1.3; }
+  .carte-candidat .parti { margin: 2px 0 8px; color: var(--encre-douce); font-size: .875rem; font-weight: 700; }
+  .carte-candidat p:last-child { margin: 0; font-size: .9375rem; line-height: 1.45; }
   .avancement { width: 100%; margin: 0; color: var(--encre-douce); }
 
   /* Question */
@@ -448,6 +464,30 @@
     afficherAccueil();
   }
 
+  function couleurCandidat(c) {
+    var i = (C.candidats || []).indexOf(c);
+    return 'var(--c' + ((i % 8) + 1) + ')';
+  }
+  function avatar(c) {
+    return '<span class="avatar" aria-hidden="true" style="--c:' + couleurCandidat(c) + '">' + esc(initiales(c.nom)) + '</span>';
+  }
+  function listeCandidats() {
+    var liste = (C.candidats || []).slice().sort(function (x, y) {
+      var nx = x.nom.split(' ').pop(), ny = y.nom.split(' ').pop();
+      return nx.localeCompare(ny, 'fr');
+    });
+    if (!liste.length) return '';
+    return '<section class="candidats" aria-labelledby="titre-candidats">' +
+      '<h2 id="titre-candidats">Les candidats</h2>' +
+      '<p class="candidats-note">Par ordre alphabétique.</p>' +
+      '<ul class="cartes-candidats">' + liste.map(function (c) {
+        return '<li class="carte-candidat">' + avatar(c) +
+          '<div><h3>' + esc(c.nom) + '</h3>' +
+          (c.etiquette ? '<p class="parti">' + esc(c.etiquette) + '</p>' : '') +
+          (c.resume ? '<p>' + esc(c.resume) + '</p>' : '') + '</div></li>';
+      }).join('') + '</ul></section>';
+  }
+
   function premiereSansReponse() {
     for (var i = 0; i < etat.ordre.length; i++) if (!etat.reponses[etat.ordre[i]]) return i;
     return etat.ordre.length;
@@ -486,6 +526,7 @@
           '<li>L\'appli ne dit pas pour qui voter : elle montre où tu es d\'accord avec chacun, et où tu ne l\'es pas.</li>' +
         '</ul>' +
         '<div class="actions">' + actions + '</div>' +
+        listeCandidats() +
       '</section>';
   }
 
@@ -696,8 +737,6 @@
   function afficherResultats() {
     var total = Q.questions.length, n = nbRepondues();
     teinte(2, 5);
-    var couleurs = {};
-    (C.candidats || []).forEach(function (c, i) { couleurs[c.id] = 'var(--c' + ((i % 7) + 1) + ')'; });
     var analyses = (C.candidats || []).map(analyser).sort(function (x, y) {
       if (x.pct === null && y.pct === null) return y.prononce - x.prononce;
       if (x.pct === null) return 1;
@@ -730,7 +769,7 @@
           '</details>';
       }
       return '<li class="cand"><div class="cand-tete"><div class="qui">' +
-        '<span class="avatar" aria-hidden="true" style="--c:' + couleurs[c.id] + '">' + esc(initiales(c.nom)) + '</span>' +
+        avatar(c) +
         '<div><h2>' + esc(c.nom) + '</h2>' +
         (c.etiquette ? '<p class="etiquette">' + esc(c.etiquette) + '</p>' : '') + '</div></div>' + score + '</div>' +
         jauge + chiffres + depli + '</li>';
