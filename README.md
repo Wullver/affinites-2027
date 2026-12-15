@@ -22,6 +22,7 @@ Les réponses de chacun restent dans son navigateur. Rien n'est envoyé nulle pa
   "id": "eco-smic",
   "theme": "eco",
   "texte": "Faut-il augmenter le SMIC plus vite que l'inflation ?",
+  "sujet": "la hausse du SMIC",
   "change": "Ce que la mesure changerait concrètement (facultatif).",
   "pour": "Le meilleur argument pour.",
   "contre": "Le meilleur argument contre.",
@@ -30,6 +31,7 @@ Les réponses de chacun restent dans son navigateur. Rien n'est envoyé nulle pa
 ```
 
 - `theme` : un des `id` de la liste `themes` en haut du fichier.
+- `sujet` : le sujet en quelques mots, utilisé dans les phrases du résumé (« vous êtes d'accord sur la hausse du SMIC »).
 - Ne jamais réutiliser ni changer l'`id` d'une question existante : les réponses déjà données y sont rattachées.
 - Une nouvelle question apparaît chez ceux qui ont commencé, à la fin de leur questionnaire.
 
@@ -48,6 +50,10 @@ Les réponses de chacun restent dans son navigateur. Rien n'est envoyé nulle pa
 - `positions` : `"oui"` ou `"non"` pour chaque question où le candidat a pris position. Une question absente veut dire « pas de position » : elle ne compte pas dans son score et apparaît dans le bloc gris.
 - `sources` : un lien vers le programme ou la déclaration officielle pour chaque position.
 - La couleur de la pastille de chaque candidat dépend seulement de sa place dans le fichier, pas de son parti.
+
+## Résumé par thème
+
+Pour chaque candidat, « Voir le résumé » donne une phrase d'ensemble puis un paragraphe par thème, du plus proche au plus éloigné, selon la part de réponses identiques : très proches (80 % et plus), plutôt proches (60 %), partagés, plutôt éloignés (40 % et moins), très éloignés (20 % et moins). « Plus de détails » montre ensuite chaque question, ta réponse face à celle du programme.
 
 ## Calcul du score
 

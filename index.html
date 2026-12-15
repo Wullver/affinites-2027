@@ -249,15 +249,21 @@
 
   .depliant { margin-top: 14px; }
   .depliant > summary { color: var(--encre); }
-  .points { list-style: none; padding: 0; margin: 10px 0 8px; }
-  .point { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 14px 0; }
-  .point + .point { border-top: 1px solid var(--trait); }
-  .point p { margin: 0; }
-  .point .rep { font-size: .9375rem; color: var(--encre-douce); margin-top: 2px; }
-  .icone { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
-  .icone svg { width: 14px; height: 14px; }
-  .accord .icone { background: var(--accord-fond); color: var(--accord); }
-  .desaccord .icone { background: var(--desaccord-fond); color: var(--desaccord); }
+  .vue-ensemble { margin: 14px 0 6px; font-size: 1.0625rem; font-weight: 700; line-height: 1.45; }
+  .t-resume { padding: 18px 0; }
+  .t-resume + .t-resume { border-top: 1px solid var(--trait); }
+  .t-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .t-tete h3 { margin: 0; font-size: 1.0625rem; }
+  .niveau { font-size: .8125rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .niveau.proche { background: var(--accord-fond); color: var(--accord); }
+  .niveau.eloigne { background: var(--desaccord-fond); color: var(--desaccord); }
+  .niveau.partage { background: var(--neutre-fond); color: var(--encre-douce); }
+  .mini-jauge { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--neutre-fond); margin: 12px 0; max-width: 18rem; }
+  .mini-jauge .j-accord { background: var(--accord-barre); }
+  .mini-jauge .j-desaccord { background: var(--desaccord-barre); }
+  .t-resume p { margin: 0; }
+  .sans-comparaison { color: var(--encre-douce); font-size: .9375rem; margin: 6px 0 0; }
+  .depliant.plus { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--trait); }
 
   .theme { margin: 28px 0 0; }
   .theme h3 { font-size: 1.0625rem; margin: 0 0 12px; }
@@ -304,7 +310,7 @@
   var CLE = 'affinites2027';
   var app = document.getElementById('app');
   var DEMO = new URLSearchParams(location.search).has('demo');
-  var Q, C, QMAP, THEMES, NOMS_THEMES;
+  var Q, C, QMAP, THEMES, NOMS_THEMES, SUR;
   var etat = { ordre: [], reponses: {}, index: 0, comprendre: false };
 
   var ICONES = {
@@ -366,7 +372,8 @@
     Q = q; C = c;
     QMAP = {}; Q.questions.forEach(function (x) { QMAP[x.id] = x; });
     THEMES = Q.themes.map(function (t) { return t.id; });
-    NOMS_THEMES = {}; Q.themes.forEach(function (t) { NOMS_THEMES[t.id] = t.nom; });
+    NOMS_THEMES = {}; SUR = {};
+    Q.themes.forEach(function (t) { NOMS_THEMES[t.id] = t.nom; SUR[t.id] = t.sur || t.nom.toLowerCase(); });
     demarrer();
   }
 
@@ -519,47 +526,104 @@
     return a;
   }
 
-  // Résumé : 5 points, accords et désaccords en proportion du score, pris dans des thèmes différents.
-  function resume(a, ordreThemes) {
-    var total = 5;
-    var nA = a.compare ? Math.round(total * a.accord.length / a.compare) : 0;
-    if (a.accord.length && nA === 0) nA = 1;
-    if (a.desaccord.length && nA === total) nA = total - 1;
-    nA = Math.min(nA, a.accord.length);
-    var nD = Math.min(total - nA, a.desaccord.length);
-    nA = Math.min(a.accord.length, total - nD);
-    var utilises = {};
-    return {
-      accord: choisir(a.accord, nA, ordreThemes, utilises),
-      desaccord: choisir(a.desaccord, nD, ordreThemes, utilises)
-    };
+  // ---------- Résumé par thème ----------
+  // Niveau de proximité d'un thème selon la part de réponses identiques.
+  function niveau(a, n) {
+    if (n === 1) return { cle: 'partage', libelle: 'Une seule question' };
+    var r = a / n;
+    if (r >= 0.8) return { cle: 'proche', libelle: 'Très proches' };
+    if (r >= 0.6) return { cle: 'proche', libelle: 'Plutôt proches' };
+    if (r > 0.4) return { cle: 'partage', libelle: 'Partagés' };
+    if (r > 0.2) return { cle: 'eloigne', libelle: 'Plutôt éloignés' };
+    return { cle: 'eloigne', libelle: 'Très éloignés' };
   }
-  function choisir(liste, n, ordreThemes, utilises) {
-    var parTheme = {};
-    liste.forEach(function (q) { (parTheme[q.theme] = parTheme[q.theme] || []).push(q); });
-    var res = [], tour = 0;
-    while (res.length < n && tour < 10) {
-      ordreThemes.forEach(function (t) {
-        if (res.length >= n) return;
-        var l = parTheme[t];
-        if (!l || !l.length) return;
-        if (tour === 0 && utilises[t]) return;
-        res.push(l.shift());
-        utilises[t] = true;
-      });
-      tour++;
-    }
-    return res;
+  function liste(mots) {
+    if (mots.length <= 1) return mots.join('');
+    return mots.slice(0, -1).join(', ') + ' et ' + mots[mots.length - 1];
+  }
+  // Les noms de thèmes contiennent déjà « et » : on les relie par « ainsi que sur ».
+  function listeThemes(noms) {
+    if (noms.length <= 1) return noms.join('');
+    return noms.slice(0, -1).join(', sur ') + ', ainsi que sur ' + noms[noms.length - 1];
+  }
+  function sujets(qs, max) {
+    return liste(qs.slice(0, max).map(function (q) { return esc(q.sujet || q.texte); }));
   }
 
-  // ---------- Résultats ----------
-  function lignePoint(q, type, nom) {
-    var u = etat.reponses[q.id], p = type === 'accord' ? u : (u === 'oui' ? 'non' : 'oui');
-    var rep = type === 'accord'
-      ? 'Vous avez tous les deux répondu ' + libelle(u) + '.'
-      : 'Tu as répondu ' + libelle(u) + ', ' + esc(nom) + ' ' + libelle(p) + '.';
-    return '<li class="point ' + type + '"><span class="icone">' + ICONES[type] + '</span>' +
-      '<div><p>' + esc(q.texte) + '</p><p class="rep">' + rep + '</p></div></li>';
+  function paragrapheTheme(t, ac, de) {
+    var a = ac.length, d = de.length, n = a + d, sur = 'Sur ' + esc(SUR[t]);
+    if (n === 1) {
+      return a ? sur + ', une seule question à comparer, et vous êtes d\'accord : ' + sujets(ac, 1) + '.'
+               : sur + ', une seule question à comparer, et vous n\'êtes pas d\'accord : ' + sujets(de, 1) + '.';
+    }
+    var r = a / n, txt;
+    if (d === 0) {
+      return sur + ', vous êtes très proches : même réponse sur les ' + n + ' questions' +
+        (n <= 2 ? ', ' + sujets(ac, 2) + '.' : ', dont ' + sujets(ac, 2) + '.');
+    }
+    if (a === 0) {
+      return sur + ', vous êtes très éloignés : réponses opposées sur les ' + n + ' questions' +
+        (n <= 2 ? ', ' + sujets(de, 2) + '.' : ', dont ' + sujets(de, 2) + '.');
+    }
+    if (r >= 0.8) {
+      txt = sur + ', vous êtes très proches : même réponse sur ' + a + ' questions sur ' + n + ', notamment sur ' + sujets(ac, 2) + '.';
+      if (d === 1) txt += ' Seul point de désaccord : ' + sujets(de, 1) + '.';
+      else if (d > 1) txt += ' Vous divergez sur ' + sujets(de, 2) + '.';
+      return txt;
+    }
+    if (r >= 0.6) {
+      return sur + ', vous êtes plutôt proches : ' + a + ' réponses communes sur ' + n + ', par exemple sur ' + sujets(ac, 2) +
+        '. Vous divergez sur ' + sujets(de, 2) + '.';
+    }
+    if (r > 0.4) {
+      return sur + ', c\'est partagé : vous êtes d\'accord sur ' + sujets(ac, 2) + ', mais pas sur ' + sujets(de, 2) + '.';
+    }
+    if (r > 0.2) {
+      return sur + ', vous êtes plutôt éloignés : réponses différentes sur ' + d + ' questions sur ' + n + ', par exemple sur ' + sujets(de, 2) +
+        '. Vous vous rejoignez sur ' + sujets(ac, 2) + '.';
+    }
+    txt = sur + ', vous êtes très éloignés : réponses opposées sur ' + d + ' questions sur ' + n + ', notamment sur ' + sujets(de, 2) + '.';
+    if (a === 1) txt += ' Seul point commun : ' + sujets(ac, 1) + '.';
+    else if (a > 1) txt += ' Points communs : ' + sujets(ac, 2) + '.';
+    return txt;
+  }
+
+  function resumeThemes(a) {
+    var blocs = [], vides = [];
+    THEMES.forEach(function (t) {
+      var ac = a.accord.filter(function (q) { return q.theme === t; });
+      var de = a.desaccord.filter(function (q) { return q.theme === t; });
+      var n = ac.length + de.length;
+      var aDesQuestions = Q.questions.some(function (q) { return q.theme === t; });
+      if (!aDesQuestions) return;
+      if (!n) { vides.push(esc(SUR[t])); return; }
+      blocs.push({ t: t, ac: ac, de: de, n: n, r: ac.length / n });
+    });
+    // Des thèmes les plus proches aux plus éloignés
+    blocs.sort(function (x, y) { return y.r - x.r || y.n - x.n; });
+
+    var fiables = blocs.filter(function (b) { return b.n >= 2; });
+    var proches = fiables.filter(function (b) { return b.r >= 0.6; }).slice(0, 2).map(function (b) { return esc(SUR[b.t]); });
+    var loin = fiables.filter(function (b) { return b.r <= 0.4; }).slice(-2).reverse().map(function (b) { return esc(SUR[b.t]); });
+    var ensemble;
+    if (proches.length && loin.length) ensemble = 'Vos positions se rejoignent surtout sur ' + listeThemes(proches) + '. Elles s\'éloignent surtout sur ' + listeThemes(loin) + '.';
+    else if (proches.length) ensemble = 'Vos positions se rejoignent surtout sur ' + listeThemes(proches) + ', sans thème où vous êtes nettement opposés.';
+    else if (loin.length) ensemble = 'Vos positions s\'éloignent surtout sur ' + listeThemes(loin) + ', sans thème où vous êtes nettement proches.';
+    else ensemble = 'Vos positions sont partagées sur tous les thèmes, sans proximité ni opposition nette.';
+
+    var html = '<p class="vue-ensemble">' + ensemble + '</p>';
+    blocs.forEach(function (b) {
+      var niv = niveau(b.ac.length, b.n);
+      var wA = 100 * b.r;
+      html += '<section class="t-resume">' +
+        '<div class="t-tete"><h3>' + esc(NOMS_THEMES[b.t]) + '</h3><span class="niveau ' + niv.cle + '">' + niv.libelle + '</span></div>' +
+        '<div class="mini-jauge" aria-hidden="true"><span class="j-accord" style="width:' + wA + '%"></span><span class="j-desaccord" style="width:' + (100 - wA) + '%"></span></div>' +
+        '<p>' + paragrapheTheme(b.t, b.ac, b.de) + '</p></section>';
+    });
+    if (vides.length) {
+      html += '<p class="sans-comparaison">Pas encore de réponse comparable sur ' + listeThemes(vides) + '.</p>';
+    }
+    return html;
   }
 
   function lienSource(c, q) {
@@ -576,7 +640,7 @@
       var col = function (liste, type, titre) {
         var items = liste.map(function (q) {
           var u = etat.reponses[q.id];
-          var rep = type === 'accord' ? 'Vous deux : ' + libelle(u) : 'Toi : ' + libelle(u) + ', ' + esc(c.nom) + ' : ' + libelle(c.positions[q.id]);
+          var rep = 'Toi : ' + libelle(u) + ', son programme : ' + libelle(c.positions[q.id]);
           return '<li>' + esc(q.texte) + lienSource(c, q) + '<span class="rep">' + rep + '</span></li>';
         }).join('');
         return '<div class="col ' + type + '"><h4>' + ICONES[type] + titre + ' (' + liste.length + ')</h4>' +
@@ -602,7 +666,6 @@
 
   function afficherResultats() {
     var total = Q.questions.length, n = nbRepondues();
-    var ordreThemes = melanger(THEMES);
     teinte(2, 5);
     var couleurs = {};
     (C.candidats || []).forEach(function (c, i) { couleurs[c.id] = 'var(--c' + ((i % 7) + 1) + ')'; });
@@ -626,12 +689,9 @@
         chiffres = '<p class="chiffres"><span><i class="pastille accord"></i>D\'accord sur ' + a.accord.length + '</span>' +
           '<span><i class="pastille desaccord"></i>Pas d\'accord sur ' + a.desaccord.length + '</span></p>' +
           '<p class="chiffres">Calculé sur ' + a.compare + ' questions sur ' + total + '.</p>';
-        var r = resume(a, ordreThemes);
-        var points = r.accord.map(function (q) { return lignePoint(q, 'accord', c.nom); }).join('') +
-          r.desaccord.map(function (q) { return lignePoint(q, 'desaccord', c.nom); }).join('');
         depli = '<details class="depliant"><summary>Voir le résumé</summary>' +
-          '<ul class="points">' + points + '</ul>' +
-          '<details class="depliant"><summary>Voir le détail par thème</summary>' + detail(a) + '</details>' +
+          resumeThemes(a) +
+          '<details class="depliant plus"><summary>Plus de détails</summary>' + detail(a) + '</details>' +
           '</details>';
       }
       return '<li class="cand"><div class="cand-tete"><div class="qui">' +
