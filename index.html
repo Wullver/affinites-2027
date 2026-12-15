@@ -178,8 +178,8 @@
     background: color-mix(in srgb, var(--c) 20%, var(--papier));
     border-top: 5px solid var(--c);
   }
-  .arg.pour { --c: var(--c3); }
-  .arg.contre { --c: var(--c5); }
+  .arg.pour, .ticket-oui { --c: var(--c3); }
+  .arg.contre, .ticket-non { --c: var(--c5); }
   .arg-titre { margin: 0 0 4px; font-weight: 700; }
   .arg p:last-child { margin: 0; font-size: .9375rem; line-height: 1.45; }
   .comprendre { margin: 12px 0 0; }
@@ -209,9 +209,12 @@
     grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); min-height: 52px;
     border-style: dashed; border-color: var(--encre-douce); color: var(--encre-douce); font-size: 1.05rem; font-weight: 400;
   }
-  .ticket:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px 0 var(--encre); background: color-mix(in srgb, var(--bande, var(--c2)) 60%, var(--papier)); }
+  .ticket-oui, .ticket-non { background: color-mix(in srgb, var(--c) 20%, var(--papier)); border-top: 5px solid var(--c); }
+  .ticket:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px 0 var(--encre); }
+  .ticket-oui:hover, .ticket-non:hover { background: color-mix(in srgb, var(--c) 60%, var(--papier)); }
   .ticket-neutre:hover { background: var(--neutre-fond); box-shadow: 3px 3px 0 var(--encre-douce); }
   .ticket[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-style: solid; border-color: var(--encre); }
+  .ticket-oui[aria-pressed="true"], .ticket-non[aria-pressed="true"] { background: var(--c); color: #1C2028; border-top-color: var(--c); box-shadow: inset 0 0 0 2px var(--encre); }
   .ticket.glisse { transform: translateY(16px); opacity: 0; }
   .ticket:disabled { cursor: default; }
   .nav-q { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
@@ -457,13 +460,13 @@
     var q = QMAP[etat.ordre[etat.index]];
     var rep = etat.reponses[q.id];
     teinte((etat.index % 7) + 1, ((etat.index + 3) % 7) + 1);
-    // Contre à gauche au-dessus de « Non », Pour à droite au-dessus de « Oui »
+    // Pour à gauche au-dessus de « Oui », Contre à droite au-dessus de « Non », chacun avec sa couleur
     var debat = '<div class="debat">' +
-      '<div class="arg contre"><p class="arg-titre">Contre</p><p>' + esc(q.contre) + '</p></div>' +
-      '<div class="arg pour"><p class="arg-titre">Pour</p><p>' + esc(q.pour) + '</p></div></div>';
+      '<div class="arg pour"><p class="arg-titre">Pour</p><p>' + esc(q.pour) + '</p></div>' +
+      '<div class="arg contre"><p class="arg-titre">Contre</p><p>' + esc(q.contre) + '</p></div></div>';
     var plus = (q.change ? '<dt>Ce que ça change</dt><dd>' + esc(q.change) + '</dd>' : '') +
       (q.details ? '<dt>Exemples et chiffres</dt><dd>' + esc(q.details) + '</dd>' : '');
-    var choix = [['non', 'Non'], ['oui', 'Oui'], ['neutre', 'Sans avis']].map(function (c) {
+    var choix = [['oui', 'Oui'], ['non', 'Non'], ['neutre', 'Sans avis']].map(function (c) {
       return '<button class="ticket ticket-' + c[0] + '" data-rep="' + c[0] + '" aria-pressed="' + (rep === c[0]) + '">' + c[1] + '</button>';
     }).join('');
     app.innerHTML =
