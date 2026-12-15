@@ -640,8 +640,9 @@
       var col = function (liste, type, titre) {
         var items = liste.map(function (q) {
           var u = etat.reponses[q.id];
-          var rep = 'Toi : ' + libelle(u) + ', son programme : ' + libelle(c.positions[q.id]);
-          return '<li>' + esc(q.texte) + lienSource(c, q) + '<span class="rep">' + rep + '</span></li>';
+          // Dans « D'accord », les deux réponses sont identiques : inutile de les répéter.
+          var rep = type === 'accord' ? '' : '<span class="rep">Toi : ' + libelle(u) + ', son programme : ' + libelle(c.positions[q.id]) + '</span>';
+          return '<li>' + esc(q.texte) + lienSource(c, q) + rep + '</li>';
         }).join('');
         return '<div class="col ' + type + '"><h4>' + ICONES[type] + titre + ' (' + liste.length + ')</h4>' +
           (liste.length ? '<ul>' + items + '</ul>' : '<p class="vide">Aucune question</p>') + '</div>';
