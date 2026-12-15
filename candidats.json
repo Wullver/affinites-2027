@@ -5,7 +5,6 @@
     {
       "id": "fictif-a",
       "nom": "Candidat A",
-      "etiquette": "Candidat fictif, pour tester l'affichage",
       "fictif": true,
       "positions": {
         "eco-smic": "oui",
@@ -62,7 +61,6 @@
     {
       "id": "fictif-b",
       "nom": "Candidate B",
-      "etiquette": "Candidat fictif, pour tester l'affichage",
       "fictif": true,
       "positions": {
         "eco-smic": "non",
@@ -111,7 +109,6 @@
     {
       "id": "fictif-c",
       "nom": "Candidat C",
-      "etiquette": "Candidat fictif, pour tester l'affichage",
       "fictif": true,
       "positions": {
         "eco-smic": "oui",
@@ -169,7 +166,6 @@
     {
       "id": "fictif-d",
       "nom": "Candidate D",
-      "etiquette": "Candidat fictif, pour tester l'affichage",
       "fictif": true,
       "positions": {
         "eco-smic": "non",

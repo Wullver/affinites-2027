@@ -446,11 +446,6 @@
     afficherAccueil();
   }
 
-  function bandeauFictif() {
-    var fictifs = (C.candidats || []).some(function (c) { return c.fictif; });
-    return fictifs ? '<p class="bandeau">Prototype : les candidats affichés sont fictifs et leurs positions tirées au hasard, pour tester l\'affichage. Les vrais candidats arriveront avec leurs positions sourcées.</p>' : '';
-  }
-
   function premiereSansReponse() {
     for (var i = 0; i < etat.ordre.length; i++) if (!etat.reponses[etat.ordre[i]]) return i;
     return etat.ordre.length;
@@ -489,7 +484,6 @@
           '<li>L\'appli ne dit pas pour qui voter : elle montre où tu es d\'accord avec chacun, et où tu ne l\'es pas.</li>' +
         '</ul>' +
         '<div class="actions">' + actions + '</div>' +
-        bandeauFictif() +
       '</section>';
   }
 
@@ -741,12 +735,9 @@
     }).join('');
 
     var bandeaux = '';
-    if (DEMO) {
-      bandeaux += '<p class="bandeau">Exemple avec des réponses tirées au hasard : rien n\'est enregistré. <a class="lien" href="./">Faire le questionnaire</a></p>';
-    } else if (n < total) {
+    if (!DEMO && n < total) {
       bandeaux += '<p class="bandeau">Résultats provisoires : tu as répondu à ' + n + ' questions sur ' + total + '. <button class="lien" data-act="reprendre">Continuer le questionnaire</button></p>';
     }
-    bandeaux += bandeauFictif();
 
     app.innerHTML =
       '<section class="resultats">' +
