@@ -38,6 +38,7 @@
     --base: #FFFFFF;
     --dose: 11%;
     --voile: rgba(255, 255, 255, .6);
+    --gris: #8A919C;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -59,6 +60,7 @@
       --base: #14171C;
       --dose: 7%;
       --voile: rgba(0, 0, 0, .25);
+      --gris: #6B737E;
     }
   }
 
@@ -178,8 +180,7 @@
     background: color-mix(in srgb, var(--c) 20%, var(--papier));
     border-top: 5px solid var(--c);
   }
-  .arg.pour, .ticket-oui { --c: var(--c2); }
-  .arg.contre, .ticket-non { --c: var(--c5); }
+  .arg, .ticket-oui, .ticket-non { --c: var(--gris); }
   .arg-titre { margin: 0 0 8px; font-weight: 700; }
   .arg p:last-child { margin: 0; font-size: .9375rem; line-height: 1.5; }
   .comprendre { margin: 20px 0 0; }
@@ -214,7 +215,7 @@
   .ticket-oui:hover, .ticket-non:hover { background: color-mix(in srgb, var(--c) 60%, var(--papier)); }
   .ticket-neutre:hover { background: var(--neutre-fond); box-shadow: 3px 3px 0 var(--encre-douce); }
   .ticket[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-style: solid; border-color: var(--encre); }
-  .ticket-oui[aria-pressed="true"], .ticket-non[aria-pressed="true"] { background: var(--c); color: #1C2028; border-top-color: var(--c); box-shadow: inset 0 0 0 2px var(--encre); }
+  .ticket-oui[aria-pressed="true"], .ticket-non[aria-pressed="true"] { border-top-color: var(--encre); }
   .ticket.glisse { transform: translateY(16px); opacity: 0; }
   .ticket:disabled { cursor: default; }
   .nav-q { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 36px; }
@@ -460,7 +461,7 @@
     var q = QMAP[etat.ordre[etat.index]];
     var rep = etat.reponses[q.id];
     teinte((etat.index % 7) + 1, ((etat.index + 3) % 7) + 1);
-    // Pour à gauche au-dessus de « Oui », Contre à droite au-dessus de « Non ». Jaune et lilas : deux couleurs sans sens « bon » ou « mauvais ».
+    // Pour à gauche au-dessus de « Oui », Contre à droite au-dessus de « Non », dans la même couleur neutre.
     var debat = '<div class="debat">' +
       '<div class="arg pour"><p class="arg-titre">Pour</p><p>' + esc(q.pour) + '</p></div>' +
       '<div class="arg contre"><p class="arg-titre">Contre</p><p>' + esc(q.contre) + '</p></div></div>';
