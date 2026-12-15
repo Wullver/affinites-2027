@@ -276,7 +276,7 @@
   .ticket-oui, .ticket-non { background: color-mix(in srgb, var(--c) 20%, var(--papier)); }
   .ticket:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px 0 var(--encre); }
   .ticket-oui:hover, .ticket-non:hover { background: color-mix(in srgb, var(--c) 60%, var(--papier)); border-color: var(--bande, var(--encre)); box-shadow: 3px 3px 0 var(--bande, var(--encre)); }
-  .ticket-neutre:hover { background: var(--neutre-fond); box-shadow: 3px 3px 0 var(--encre-douce); }
+  .ticket-neutre:hover { background: var(--neutre-fond); border-color: var(--bande, var(--encre-douce)); box-shadow: 3px 3px 0 var(--bande, var(--encre-douce)); }
   .ticket[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-style: solid; border-color: var(--encre); }
   
   .ticket.glisse { transform: translateY(16px); opacity: 0; }
